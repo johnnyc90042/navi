@@ -1,0 +1,37 @@
+{
+  "background_color": "#0a0e1c",
+  "description": "Navi, your game-night guide: Horrified: Ravenloft with card scanning, the wider Horrified family, and a generic companion for any other game.",
+  "display": "standalone",
+  "icons": [
+    {
+      "purpose": "any",
+      "sizes": "192x192",
+      "src": "icon-192.png",
+      "type": "image/png"
+    },
+    {
+      "purpose": "any",
+      "sizes": "512x512",
+      "src": "icon-512.png",
+      "type": "image/png"
+    },
+    {
+      "purpose": "maskable",
+      "sizes": "512x512",
+      "src": "icon-512.png",
+      "type": "image/png"
+    },
+    {
+      "purpose": "any",
+      "sizes": "180x180",
+      "src": "apple-touch-icon.png",
+      "type": "image/png"
+    }
+  ],
+  "name": "Navi \u2014 Board Game Companion",
+  "orientation": "portrait",
+  "scope": "../",
+  "short_name": "Navi",
+  "start_url": "../",
+  "theme_color": "#0a0e1c"
+}
