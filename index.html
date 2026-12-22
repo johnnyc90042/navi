@@ -31,7 +31,7 @@ body{margin:0;background:radial-gradient(120% 70% at 50% -10%,#1b2650 0%,var(--n
 button,input,select,textarea{font:inherit}
 button{cursor:pointer;min-height:44px}
 h1,h2,h3{font-family:Cinzel,Georgia,serif;margin:0}
-.wrap{max-width:760px;margin:0 auto;padding:18px 16px 90px}
+.wrap{max-width:760px;margin:0 auto;padding:calc(18px + env(safe-area-inset-top,0px)) 16px 90px}
 .black{font-family:"Pirata One",Cinzel,serif;font-weight:400;letter-spacing:.02em}
 .small{font-size:15px;color:var(--dim)}
 .center{text-align:center}
@@ -157,6 +157,15 @@ table.scores td{padding:8px 4px;border-bottom:1px solid rgba(201,164,92,.18);ver
 .lair-tool svg{display:block}
 .lair-tool.on{background:linear-gradient(180deg,#f3e5c3,#e2c892);color:#33241a;border-color:var(--gold2);
   box-shadow:0 0 0 2px rgba(232,207,150,.55),0 4px 14px rgba(0,0,0,.45)}
+details.shelf{padding:0 14px;margin:12px 0;background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(0,0,0,.2)),var(--card)}
+details.shelf>summary{list-style:none;display:flex;align-items:center;gap:12px;padding:16px 4px;min-height:56px}
+details.shelf>summary::-webkit-details-marker{display:none}
+details.shelf>summary .chev{flex:none;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);
+  display:flex;align-items:center;justify-content:center;font-size:20px;color:var(--gold2);transition:transform .2s ease}
+details.shelf[open]>summary .chev{transform:rotate(180deg)}
+details.shelf .gamecard{margin:0 0 12px}
+.lair-exit{width:100%;margin-top:8px;min-height:54px;font-size:16px}
+@media (prefers-reduced-motion:reduce){details.shelf>summary .chev{transition:none}}
 @media (max-width:480px){.lair-legend{grid-template-columns:repeat(2,1fr)}.lair-tool{font-size:10.5px;min-height:52px}}
 @media (max-width:480px){body{font-size:18px}.wizstep{font-size:21px}.hero img{height:190px}}
 </style>
@@ -323,13 +332,19 @@ function vLibrary(){
   +'<span class="d" style="display:block;color:#6b4a2a">The paper map, on your phone: draw walls, mark what you find, and move your tracker through the maze you discover.'
   +(lknown>0?' <b>Map in progress — '+lknown+" space"+(lknown===1?"":"s")+" known"
     +(lm.tracker!=null?", tracker at "+lairCoord(lm.tracker):"")+".</b>":"")+"</span></button>";
- h+='<h2 style="font-size:16px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim);margin:28px 0 4px">The rest of the Horrified shelf</h2>';
+ var shelfLive=BOXES.filter(function(b){var st=S.boxes[b.id];return st&&st.phase==="play";});
+ h+='<details class="shelf"><summary><span style="flex:1">'
+  +'<span style="display:block;font-family:Cinzel,serif;font-weight:900;font-size:21px">Horrified series</span>'
+  +'<span class="small" style="display:block;font-family:\'EB Garamond\',Georgia,serif;font-weight:400">Universal Monsters · American Monsters · Greek Monsters · Dungeons &amp; Dragons'
+  +(shelfLive.length?' — <span class="good">game in progress: '+shelfLive.map(function(b){return esc(b.name.replace("Horrified: ",""));}).join(", ")+"</span>":"")
+  +'</span></span><span class="chev" aria-hidden="true">▾</span></summary>';
  BOXES.forEach(function(b){
   var st=S.boxes[b.id];
   h+='<button class="gamecard" data-act="open-box" data-id="'+b.id+'"><span class="t">'+esc(b.name)+'</span>'
    +'<span class="d" style="display:block">'+esc(b.tag)+" "+b.monsters.length+" monster mats, frenzy / terror / deck / defeat tracking."
    +(st&&st.phase==="play"?' <span class="good">Game in progress — turn '+st.turn+".</span>":"")+"</span></button>";
  });
+ h+="</details>";
  h+='<h2 style="font-size:16px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim);margin:28px 0 4px">Anything else on the table</h2>'
   +'<button class="gamecard" data-act="open-generic"><span class="t">Any Other Game</span>'
   +'<span class="d" style="display:block">Generic companion: turn order, phases, scores, round counter, timer, and rules notes.</span></button>';
@@ -835,7 +850,7 @@ function vLairs(){
   +LAIR_TOOLS.map(function(t){
     return '<button class="lair-tool '+(L.tool===t.id?"on":"")+'" data-act="lair-tool" data-id="'+t.id+'" aria-pressed="'+(L.tool===t.id)+'">'
      +lairToolIcon(t.id)+esc(t.label)+"</button>";}).join("")
-  +"</div></div>";
+  +'</div><button class="btn btn-gold lair-exit" data-act="go" data-id="library">← Back to library</button></div>';
  return h;
 }
 function lairPushHistory(m){
