@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <title>Navi — Board Game Companion</title>
-<meta name="description" content="Navi, your game-night guide: Horrified: Ravenloft with card scanning, the wider Horrified family, a Lairs digital map sheet, a Villainous progress tracker, and a generic companion for any other game.">
+<meta name="description" content="Navi, your game-night guide: Horrified: Ravenloft with card scanning, the wider Horrified family, a Lairs digital map sheet, a Villainous progress tracker, Magic: The Gathering Standard & Commander trackers, and a generic companion for any other game.">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0a0e1c">
 <meta name="mobile-web-app-capable" content="yes">
@@ -218,6 +218,103 @@ details.shelf .gamecard{margin:0 0 12px}
   font-family:Cinzel,serif;font-weight:900;color:#fdf6e3;border:2px solid rgba(253,246,227,.6)}
 .exp-row .t{font-family:Cinzel,serif;font-weight:700;font-size:18px}
 .exp-row .d{font-size:15.5px;color:var(--dim);line-height:1.3}
+
+/* ---- Magic: The Gathering ---- */
+.mtg-format{display:block;width:100%;text-align:left;border-radius:14px;border:1px solid var(--line);
+  background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(0,0,0,.2)),var(--card);color:var(--ink);padding:20px;margin:12px 0}
+.mtg-format h2{font-family:"Pirata One",Cinzel,serif;font-weight:400;font-size:42px;line-height:1}
+.mtg-format ul{margin:10px 0 0;padding-left:20px;color:var(--dim)}
+.mtg-count{display:grid;grid-template-columns:repeat(auto-fit,minmax(72px,1fr));gap:10px;margin:14px 0}
+.mtg-count button{border-radius:14px;border:1px solid var(--line);background:rgba(0,0,0,.28);color:var(--ink);
+  font-family:Cinzel,serif;font-weight:900;font-size:34px;padding:20px 6px;min-height:84px}
+.mtg-count button.on{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#241a08;border-color:#8a6d33}
+.mtg-pip{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;
+  font-family:Cinzel,serif;font-weight:900;font-size:15px;border:2px solid rgba(0,0,0,.45);flex:none;
+  box-shadow:inset 0 -3px 6px rgba(0,0,0,.28),0 2px 6px rgba(0,0,0,.4)}
+.mtg-pips{display:inline-flex;gap:5px;flex-wrap:wrap;align-items:center}
+.mtg-colorpick{display:flex;gap:9px;flex-wrap:wrap;margin-top:8px}
+.mtg-colorpick button{width:56px;height:56px;border-radius:50%;border:3px solid rgba(0,0,0,.5);
+  font-family:Cinzel,serif;font-weight:900;font-size:21px;opacity:.38;box-shadow:inset 0 -4px 8px rgba(0,0,0,.3)}
+.mtg-colorpick button.on{opacity:1;border-color:var(--gold2);box-shadow:0 0 0 3px rgba(232,207,150,.55),inset 0 -4px 8px rgba(0,0,0,.3)}
+.mtg-scoreboard{position:sticky;top:calc(8px + env(safe-area-inset-top,0px));z-index:25;
+  background:linear-gradient(180deg,#232c4e,#141b36);border:1px solid var(--gold);border-radius:14px;
+  padding:9px;box-shadow:0 14px 32px rgba(0,0,0,.6);margin:12px 0}
+.mtg-scoreboard .sb-title{font-family:Cinzel,serif;font-size:10.5px;font-weight:700;letter-spacing:.18em;
+  text-transform:uppercase;color:var(--gold2);margin:0 2px 7px}
+.mtg-sb-grid{display:flex;flex-wrap:wrap;gap:7px}
+.mtg-sb{flex:1 1 148px;min-width:0;text-align:left;border-radius:10px;border:1px solid var(--line);
+  background:rgba(0,0,0,.32);color:var(--ink);padding:7px 9px;min-height:0}
+.mtg-sb .mtg-pip{width:20px;height:20px;font-size:11px;border-width:1px}
+.mtg-sb.active{border-color:var(--gold2);box-shadow:inset 0 0 0 1px var(--gold2);background:rgba(201,164,92,.16)}
+.mtg-sb .nm{display:block;font-family:Cinzel,serif;font-weight:700;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mtg-sb .tot{display:block;font-size:13.5px;color:var(--dim);line-height:1.3;overflow-wrap:anywhere}
+.mtg-sb .life{font-family:Cinzel,serif;font-weight:900;font-size:19px;color:var(--ink)}
+.mtg-sb .bad{color:#ff9d9d;font-weight:700}
+.mtg-phases{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}
+.mtg-phases button{flex:1 1 68px;border-radius:10px;border:1px solid var(--line);background:rgba(0,0,0,.28);
+  color:var(--dim);font-family:Cinzel,serif;font-weight:700;font-size:13.5px;padding:11px 2px;min-height:48px}
+.mtg-phases button.done{color:var(--ink);border-color:rgba(201,164,92,.65)}
+.mtg-phases button.on{background:linear-gradient(180deg,var(--blood2),var(--blood));color:#fbeedd;border-color:#5e121d}
+.mtg-rad{border:2px solid #a3e635;background:rgba(101,163,13,.16);border-radius:12px;padding:14px 16px;margin:12px 0}
+.mtg-grid{display:grid;grid-template-columns:1fr;gap:14px;margin:14px 0;align-items:start}
+.mtg-grid.table{grid-template-columns:1fr 1fr}
+.mtg-card{border-radius:16px;border:1px solid var(--line);overflow:hidden;min-width:0;
+  background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(0,0,0,.2)),var(--card);
+  box-shadow:0 14px 34px rgba(0,0,0,.45)}
+.mtg-card.active{border-color:var(--gold2);box-shadow:0 0 0 2px rgba(232,207,150,.5),0 14px 34px rgba(0,0,0,.45)}
+.mtg-card.rotated{transform:rotate(180deg)}
+.mtg-card .head{padding:14px 16px 10px}
+.mtg-card .pname{font-family:Cinzel,serif;font-weight:900;font-size:24px;line-height:1.15;overflow-wrap:anywhere}
+.mtg-card .cmdr{color:var(--dim);font-style:italic;font-size:16.5px;overflow-wrap:anywhere}
+.mtg-life{font-family:Cinzel,serif;font-weight:900;font-size:76px;line-height:1;text-align:center;padding:4px 0 8px}
+.mtg-life.low{color:#ff9d9d}
+.mtg-lifebtns{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:0 14px}
+.mtg-lifebtns button{border-radius:12px;border:1px solid var(--line);background:#1d2749;color:var(--ink);
+  font-family:Cinzel,serif;font-weight:900;font-size:21px;padding:15px 4px;min-height:60px;touch-action:manipulation;
+  -webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+.mtg-lifebtns button.minus{background:linear-gradient(180deg,rgba(176,42,58,.5),rgba(142,31,44,.5))}
+.mtg-lifebtns button.plus{background:linear-gradient(180deg,rgba(63,98,18,.55),rgba(45,74,12,.55))}
+.mtg-totals{display:flex;flex-wrap:wrap;gap:6px;padding:13px 14px 2px}
+.mtg-totals .chip{background:rgba(0,0,0,.4)}
+.mtg-totals .chip.bad{border-color:#ff5a5a;color:#ffb3b3}
+.mtg-counters{display:grid;grid-template-columns:1fr 1fr;gap:9px;padding:12px 14px 14px}
+.mtg-counter{border:1px solid rgba(201,164,92,.28);border-radius:12px;background:rgba(0,0,0,.25);padding:9px 10px;min-width:0}
+.mtg-counter .cl{font-family:Cinzel,serif;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+.mtg-counter .cs{font-size:13.5px;color:var(--dim);line-height:1.25}
+.mtg-counter .step{display:flex;align-items:center;gap:8px;margin-top:6px}
+.mtg-counter .step button{width:48px;height:48px;flex:none;border-radius:50%;border:1px solid var(--line);
+  background:#1d2749;color:var(--ink);font-size:24px;font-weight:700;line-height:1}
+.mtg-counter .cv{flex:1;text-align:center;font-family:Cinzel,serif;font-weight:900;font-size:27px;min-width:34px}
+.mtg-counter.bad{border-color:#ff5a5a}
+.mtg-counter.bad .cv{color:#ff9d9d}
+.mtg-warn{margin:12px 14px 0;border:2px solid #ff5a5a;background:rgba(142,31,44,.28);color:#ffd9d9;
+  border-radius:12px;padding:11px 14px;font-weight:600}
+.mtg-cardfoot{padding:0 14px 14px;display:flex;gap:8px;flex-wrap:wrap}
+.mtg-cardfoot .btn{flex:1;min-width:128px}
+.mtg-matrix-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 0;border-bottom:1px solid rgba(201,164,92,.18)}
+.mtg-matrix-row:last-child{border-bottom:none}
+.mtg-matrix-row .src{flex:1 1 170px;min-width:0;overflow-wrap:anywhere}
+.mtg-matrix-row .step{display:flex;align-items:center;gap:8px;flex:none}
+.mtg-matrix-row .step button{width:50px;height:50px;border-radius:50%;border:1px solid var(--line);
+  background:#1d2749;color:var(--ink);font-size:25px;font-weight:700;line-height:1}
+.mtg-matrix-row .cv{font-family:Cinzel,serif;font-weight:900;font-size:27px;min-width:64px;text-align:center}
+.mtg-matrix-row.bad .cv{color:#ff9d9d}
+.mtg-toggle{display:flex;width:100%;text-align:left;align-items:center;gap:12px;border-radius:12px;
+  border:1px solid var(--line);background:rgba(0,0,0,.25);color:var(--ink);padding:14px 16px;margin:8px 0;min-height:56px}
+.mtg-toggle .tick{width:34px;height:34px;flex:none;border-radius:50%;border:2.5px solid var(--gold);
+  display:flex;align-items:center;justify-content:center;font-family:Cinzel,serif;font-weight:900;color:transparent;background:rgba(0,0,0,.3)}
+.mtg-toggle.on .tick{background:var(--gold);color:#241a08}
+@media (min-width:640px){.mtg-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){
+  .mtg-life{font-size:64px}
+  .mtg-grid.table .mtg-life{font-size:46px}
+  .mtg-grid.table .mtg-lifebtns{grid-template-columns:1fr 1fr;padding:0 9px}
+  .mtg-grid.table .mtg-counters{grid-template-columns:1fr;padding:10px 9px}
+  .mtg-grid.table .mtg-totals{padding:10px 9px 2px}
+  .mtg-grid.table .mtg-card .head{padding:11px 11px 8px}
+  .mtg-grid.table .mtg-card .pname{font-size:19px}
+  .mtg-format h2{font-size:36px}
+}
 @media (max-width:560px){.vil-locs{grid-template-columns:repeat(2,1fr)}.vil-banner h2{font-size:38px}}
 @media (max-width:480px){.lair-legend{grid-template-columns:repeat(2,1fr)}.lair-tool{font-size:10.5px;min-height:52px}}
 @media (max-width:480px){body{font-size:18px}.wizstep{font-size:21px}.hero img{height:190px}}
@@ -335,11 +432,17 @@ function freshLairMap(){var cells=[];for(var i=0;i<36;i++)cells.push({k:0,c:"",v
  return {cells:cells,edges:{},tracker:null,history:[]};}
 function freshLairs(){return {slot:0,tool:"tracker",maps:[freshLairMap(),freshLairMap()],confirmClear:false};}
 function freshVillainous(){return {current:null,byId:{},confirmReset:false};}
+function freshMtg(){return {format:null,standard:null,commander:null,draft:null};}
 var S;
 try{S=JSON.parse(localStorage.getItem(KEY))||null;}catch(e){S=null;}
-if(!S||S.v!==1)S={v:1,screen:"library",hintOff:false,raven:freshRaven(),boxes:{},generic:freshGeneric(),custom:[],genericFor:null,lairs:freshLairs(),villainous:freshVillainous()};
+if(!S||S.v!==1)S={v:1,screen:"library",hintOff:false,raven:freshRaven(),boxes:{},generic:freshGeneric(),custom:[],genericFor:null,lairs:freshLairs(),villainous:freshVillainous(),mtg:freshMtg()};
 if(!S.lairs||!S.lairs.maps||S.lairs.maps.length<2)S.lairs=freshLairs();
 if(!S.villainous||!S.villainous.byId)S.villainous=freshVillainous();
+if(!S.mtg||typeof S.mtg!=="object")S.mtg=freshMtg();
+if(!("standard" in S.mtg))S.mtg.standard=null;
+if(!("commander" in S.mtg))S.mtg.commander=null;
+if(!("draft" in S.mtg))S.mtg.draft=null;
+if(!("format" in S.mtg))S.mtg.format=null;
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
 function toast(msg){var t=document.getElementById("toast");t.innerHTML='<div class="toast">'+esc(msg)+"</div>";
@@ -422,6 +525,20 @@ function vLibrary(){
   +'<span class="d" style="display:block;color:#6b4a2a">The paper map, on your phone: draw walls, mark what you find, and move your tracker through the maze you discover.'
   +(lknown>0?' <b>Map in progress — '+lknown+" space"+(lknown===1?"":"s")+" known"
     +(lm.tracker!=null?", tracker at "+lairCoord(lm.tracker):"")+".</b>":"")+"</span></button></details>";
+ var mtgLive=[];
+ ["standard","commander"].forEach(function(f){var mg=S.mtg[f];
+  if(mg&&mg.players&&mg.players.length)mtgLive.push((f==="standard"?"Standard":"Commander")+" · "+mg.players.length+" players · turn "+mg.turn);});
+ h+='<details class="shelf"><summary><span style="flex:1">'
+  +'<span style="display:block;font-family:Cinzel,serif;font-weight:900;font-size:21px">Magic: The Gathering</span>'
+  +'<span class="small" style="display:block;font-family:\'EB Garamond\',Georgia,serif;font-weight:400">Standard · Commander — choose your format first'
+  +(mtgLive.length?' — <span class="good">game in progress: '+mtgLive.map(esc).join(" · ")+"</span>":"")
+  +'</span></span><span class="chev" aria-hidden="true">▾</span></summary>'
+  +'<button class="gamecard" data-act="go" data-id="mtg">'
+  +'<span class="coffin-chip" style="background:#7c2d12;color:#f7ead0">CHOOSE FORMAT</span>'
+  +'<span class="t" style="display:block;margin-top:7px">Magic: The Gathering</span>'
+  +'<span class="d" style="display:block">Standard (20 life, best of 3) or Commander (40 life, commander damage, tax, monarch). '
+  +'Life, poison, and rad counters for everybody, always in view.'
+  +(mtgLive.length?' <span class="good">In progress: '+esc(mtgLive.join(" · "))+".</span>":"")+"</span></button></details>";
  h+='<h2 style="font-size:16px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim);margin:28px 0 4px">Anything else on the table</h2>'
   +'<button class="gamecard" data-act="open-generic"><span class="t">Any Other Game</span>'
   +'<span class="d" style="display:block">Generic companion: turn order, phases, scores, round counter, timer, and rules notes.</span></button>';
@@ -1324,6 +1441,338 @@ function vVillainTracker(id){
  return h;
 }
 
+/* ============ MAGIC: THE GATHERING ============ */
+var MTG_COLORS=[
+ {id:"W",name:"White",bg:"#f2e3ac",fg:"#4a3b12"},
+ {id:"U",name:"Blue",bg:"#3b82c4",fg:"#eaf6ff"},
+ {id:"B",name:"Black",bg:"#39313d",fg:"#e8e0ee"},
+ {id:"R",name:"Red",bg:"#c93a2e",fg:"#fff0ec"},
+ {id:"G",name:"Green",bg:"#3e8e4f",fg:"#eaffef"},
+ {id:"C",name:"Colorless",bg:"#a8b0b8",fg:"#26303a"}
+];
+var MTG_PHASES=["Untap","Upkeep","Draw","Main 1","Combat","Main 2","End"];
+function mtgColor(id){for(var i=0;i<MTG_COLORS.length;i++)if(MTG_COLORS[i].id===id)return MTG_COLORS[i];return MTG_COLORS[5];}
+function mtgPip(id){var c=mtgColor(id);
+ return '<span class="mtg-pip" style="background:'+c.bg+";color:"+c.fg+'" title="'+c.name+'" aria-label="'+c.name+'">'+id+"</span>";}
+function mtgPips(colors){
+ var list=(colors&&colors.length)?colors:["C"];
+ return '<span class="mtg-pips">'+list.map(mtgPip).join("")+"</span>";
+}
+function mtgAccent(p){
+ var cols=(p.colors||[]).filter(function(c){return c!=="C";}).map(function(c){return mtgColor(c).bg;});
+ if(!cols.length)return "linear-gradient(90deg,var(--gold),var(--gold2))";
+ if(cols.length===1)return cols[0];
+ return "linear-gradient(90deg,"+cols.join(",")+")";
+}
+function mtgPlayer(name,commander,colors,life){
+ return {name:name,commander:commander||"",colors:(colors||[]).slice(),life:life,
+  poison:0,rad:0,energy:0,exp:0,tax:0,wins:0,monarch:false,initiative:false,cmdDmg:{}};
+}
+function freshMtgGame(format,players,showExtra,firstPlayer){
+ return {format:format,players:players,activeIdx:firstPlayer||0,firstPlayer:firstPlayer==null?null:firstPlayer,
+  phaseIdx:0,turn:1,showExtra:!!showExtra,tableMode:false,confirmReset:false};
+}
+function mtgGame(){return S.mtg.format?S.mtg[S.mtg.format]:null;}
+function mtgIsCmdr(g){return g&&g.format==="commander";}
+function mtgCmdMax(p){
+ var m=0;Object.keys(p.cmdDmg||{}).forEach(function(k){m=Math.max(m,p.cmdDmg[k]||0);});return m;
+}
+function mtgWarnings(g,p){
+ var w=[];
+ if(p.life<=0)w.push("Life at "+p.life+" — lethal.");
+ if(p.poison>=10)w.push("☠ Poison lethal — "+p.poison+" counters (10 loses).");
+ if(mtgIsCmdr(g)&&mtgCmdMax(p)>=21)w.push("Commander damage lethal — "+mtgCmdMax(p)+" from one commander (21 loses).");
+ return w;
+}
+function mtgSummaryLine(g,p,compact){
+ var bits=['<span class="life">'+p.life+"</span>"+(compact?"":" life"),
+  '<span class="'+(p.poison>=10?"bad":"")+'">☠'+(compact?"":" ")+p.poison+"/10</span>",
+  "☢"+(compact?"":" rad ")+p.rad];
+ if(mtgIsCmdr(g)){
+  bits.push("Tax +"+(p.tax*2));
+  bits.push('<span class="'+(mtgCmdMax(p)>=21?"bad":"")+'">'+(compact?"Cmd ":"Cmdr dmg ")+mtgCmdMax(p)+"/21</span>");
+  if(p.monarch)bits.push(compact?"👑":"👑 Monarch");
+  if(p.initiative)bits.push(compact?"Init.":"Initiative");
+ }else{
+  bits.push("🏆"+(compact?"":" wins ")+p.wins+"/2");
+  if(g.showExtra)bits.push("⚡"+(compact?"":" energy ")+p.energy,"✦"+(compact?"":" exp ")+p.exp);
+ }
+ return bits.join(" · ");
+}
+function mtgBottom(extra){
+ return '<div class="vil-bottom">'+(extra||"")
+  +'<button class="btn btn-gold" data-act="go" data-id="library">← Back to library</button></div>';
+}
+function vMtgChoose(){
+ var h=topbar("Magic: The Gathering","Hey! Listen! Pick your format first.");
+ [["standard","Standard","20 life each · 2–4 players · best of 3",
+   ["Big life controls, poison and rad counters","Energy &amp; experience counters if you want them","Turn &amp; phase helper, first-player randomizer, wins tally"]],
+  ["commander","Commander","40 life each · 2–6 players",
+   ["Commander damage matrix — 21 from one commander is lethal","Commander tax, poison and rad counters","Monarch &amp; initiative, turn order, table mode for across-the-table reading"]]
+ ].forEach(function(f){
+  var g=S.mtg[f[0]];
+  h+='<div class="mtg-format"><span class="coffin-chip" style="background:'+(f[0]==="standard"?"#1d4ed8":"#7c2d12")+';color:#fdf6e3">'
+   +esc(f[2]).toUpperCase()+"</span><h2>"+f[1]+"</h2><ul>"
+   +f[3].map(function(x){return "<li>"+x+"</li>";}).join("")+"</ul>";
+  if(g&&g.players&&g.players.length){
+   h+='<p style="margin:14px 0 4px"><b>Game in progress</b> — turn '+g.turn+", "
+    +esc(g.players[g.activeIdx].name)+" to play ("+MTG_PHASES[g.phaseIdx]+").</p>"
+    +g.players.map(function(p){
+      return '<div class="small">'+mtgPips(p.colors)+" <b style=\"color:var(--ink)\">"+esc(p.name)+"</b> — "+mtgSummaryLine(g,p)+"</div>";
+     }).join("")
+    +'<div class="row" style="margin-top:14px"><button class="btn btn-gold" data-act="mtg-resume" data-id="'+f[0]+'">Resume '+f[1]+"</button>"
+    +'<button class="btn" data-act="mtg-format" data-id="'+f[0]+'">New '+f[1]+" game</button></div>";
+  }else{
+   h+='<button class="btn btn-gold btn-big" data-act="mtg-format" data-id="'+f[0]+'" style="margin-top:16px">Play '+f[1]+" →</button>";
+  }
+  h+="</div>";
+ });
+ h+='<p class="small center">Navi tracks the totals; your cards and the table settle the rules.</p>'+mtgBottom();
+ return h;
+}
+function vMtgCount(){
+ var d=S.mtg.draft;
+ if(!d)return vMtgChoose();
+ var isCmdr=d.format==="commander",lo=2,hi=isCmdr?6:4;
+ var h=topbar("Magic: The Gathering — "+(isCmdr?"Commander":"Standard"),
+  (isCmdr?"40":"20")+" life each.");
+ h+='<div class="panel"><h2 class="black" style="font-size:36px;line-height:1.1">How many people are playing?</h2>'
+  +'<div class="mtg-count" role="group" aria-label="Number of players">';
+ for(var n=lo;n<=hi;n++)
+  h+='<button data-act="mtg-count" data-id="'+n+'" class="'+(d.count===n?"on":"")+'" aria-pressed="'+(d.count===n)+'">'+n+"</button>";
+ h+='</div><p class="small">'+(isCmdr
+   ?"Commander pods run 2–6 here. Four is the classic pod."
+   :"Standard is usually a duel — Navi will happily track a 3- or 4-player free-for-all too.")
+  +'</p><button class="btn btn-gold btn-big" data-act="mtg-count-continue" style="margin-top:8px">'
+  +d.count+" players — set up names →</button></div>";
+ h+=mtgBottom('<button class="btn" data-act="go" data-id="mtg">← Format</button>');
+ return h;
+}
+function readMtgSetupForm(){
+ var d=S.mtg.draft;if(!d||!d.players)return;
+ d.players.forEach(function(p,i){
+  var nm=document.getElementById("mtg-name-"+i);if(nm)p.name=nm.value;
+  var cm=document.getElementById("mtg-cmdr-"+i);if(cm)p.commander=cm.value;
+ });
+}
+function vMtgSetup(){
+ var d=S.mtg.draft;
+ if(!d||!d.players)return vMtgCount();
+ var isCmdr=d.format==="commander",existing=S.mtg[d.format];
+ var h=topbar("Magic: The Gathering — "+(isCmdr?"Commander":"Standard"),
+  d.count+" players · "+(isCmdr?"40":"20")+" life each. Names, "+(isCmdr?"commanders, ":"")+"and colors.");
+ if(existing)h+='<div class="hint">Starting replaces the current '+(isCmdr?"Commander":"Standard")
+  +" game. Names and colors are prefilled from it — resume instead from the format screen if that game is still going.</div>";
+ d.players.forEach(function(p,i){
+  h+='<div class="panel" style="border-top:8px solid '+mtgAccent(p)+'">'
+   +'<div class="row" style="align-items:center"><h2 style="font-size:21px;flex:2">Player '+(i+1)+"</h2>"+mtgPips(p.colors)+"</div>"
+   +'<label class="fl" for="mtg-name-'+i+'">Name</label>'
+   +'<input type="text" class="mtg-setup-input" id="mtg-name-'+i+'" value="'+esc(p.name)+'" placeholder="Player '+(i+1)+'" autocomplete="off">';
+  if(isCmdr)h+='<label class="fl" for="mtg-cmdr-'+i+'">Commander</label>'
+   +'<input type="text" class="mtg-setup-input" id="mtg-cmdr-'+i+'" value="'+esc(p.commander)+'" placeholder="e.g. Atraxa, Praetors\' Voice" autocomplete="off">';
+  h+='<label class="fl">Color identity — tap all that apply</label><div class="mtg-colorpick" role="group" aria-label="Color identity for player '+(i+1)+'">'
+   +MTG_COLORS.map(function(c){
+     var on=p.colors.indexOf(c.id)>=0;
+     return '<button data-act="mtg-color" data-id="'+i+'" data-c="'+c.id+'" class="'+(on?"on":"")+'" aria-pressed="'+on
+      +'" aria-label="'+c.name+'" title="'+c.name+'" style="background:'+c.bg+";color:"+c.fg+'">'+c.id+"</button>";
+    }).join("")+"</div>"
+   +'<p class="small" style="margin:8px 0 0">'+(p.colors.length
+      ?"Identity: "+p.colors.map(function(c){return mtgColor(c).name;}).join(", ")+"."
+      :"No colors picked — Navi will show colorless.")+"</p></div>";
+ });
+ h+='<div class="panel"><h2 style="font-size:21px">Who plays first?</h2>'
+  +'<p class="small">'+(d.firstPlayer==null
+     ?"Randomize it, or just start — Player 1 goes first and you can pass the turn marker any time."
+     :"🎲 <b style=\"color:var(--gold2)\">"+esc((d.players[d.firstPlayer].name||"").trim()||("Player "+(d.firstPlayer+1)))
+      +"</b> plays first. Roll again if the table demands a recount.")
+  +'</p><button class="btn btn-big" data-act="mtg-random-first">🎲 Randomize first player</button></div>';
+ if(!isCmdr)
+  h+='<button class="mtg-toggle '+(d.showExtra?"on":"")+'" data-act="mtg-toggle-extra" aria-pressed="'+!!d.showExtra+'">'
+   +'<span class="tick">✓</span><span><b style="font-family:Cinzel,serif">Track energy &amp; experience counters</b>'
+   +'<span class="small" style="display:block">Adds ⚡ energy and ✦ experience steppers to every player. You can flip this mid-game too.</span></span></button>';
+ h+='<button class="btn btn-blood btn-big" data-act="mtg-start" style="padding:19px;font-size:20px;margin-top:10px">Start the game — '
+  +(isCmdr?"40":"20")+" life each</button>";
+ h+=mtgBottom('<button class="btn" data-act="mtg-back-count">← Player count</button>');
+ return h;
+}
+function mtgScoreboard(g){
+ return '<div class="mtg-scoreboard"><p class="sb-title">Everybody\'s totals — tap to set turn</p>'
+  +'<div class="mtg-sb-grid">'
+  +g.players.map(function(p,i){
+    return '<button class="mtg-sb '+(i===g.activeIdx?"active":"")+'" data-act="mtg-set-active" data-id="'+i
+     +'" aria-label="Make '+esc(p.name)+' the active player">'
+     +'<span class="nm">'+(i===g.activeIdx?"★ ":"")+esc(p.name)+" "+mtgPips(p.colors)+"</span>"
+     +'<span class="tot">'+mtgSummaryLine(g,p,true)+"</span></button>";
+   }).join("")+"</div></div>";
+}
+function mtgPhasePanel(g){
+ var active=g.players[g.activeIdx];
+ var h='<div class="panel"><div class="row" style="align-items:flex-start">'
+  +'<div style="flex:3;min-width:0"><div class="eyebrow">Turn '+g.turn+" · "+esc(active.name)+" to play</div>"
+  +'<h2 class="black" style="font-size:38px;line-height:1.05">'+MTG_PHASES[g.phaseIdx]+"</h2>"
+  +'<div class="small">Order: '+g.players.map(function(p,i){
+      return i===g.activeIdx?'<b style="color:var(--gold2)">'+esc(p.name)+"</b>":esc(p.name);
+     }).join(" → ")+"</div></div>"
+  +'<button class="btn" style="flex:none" data-act="mtg-random-first" title="Randomize who plays first">🎲 First player</button></div>'
+  +'<div class="mtg-phases" role="group" aria-label="Turn phases">'
+  +MTG_PHASES.map(function(ph,i){
+    return '<button data-act="mtg-phase" data-id="'+i+'" class="'+(i===g.phaseIdx?"on":i<g.phaseIdx?"done":"")
+     +'" aria-pressed="'+(i===g.phaseIdx)+'">'+ph+"</button>";
+   }).join("")+"</div>";
+ if(g.phaseIdx===1&&active.rad>0)
+  h+='<div class="mtg-rad"><b style="font-family:Cinzel,serif">☢ Rad counters — upkeep!</b>'
+   +'<p style="margin:6px 0">'+esc(active.name)+" has <b>"+active.rad+" rad counter"+(active.rad===1?"":"s")
+   +"</b>: mill "+active.rad+" card"+(active.rad===1?"":"s")
+   +". For each <b>nonland</b> milled, lose 1 life and remove a rad counter. Lands milled do nothing.</p>"
+   +'<button class="btn btn-gold btn-big" data-act="mtg-rad-nonland">Nonland milled → −1 life, −1 rad</button>'
+   +'<p class="small" style="margin:8px 0 0">Tap once per nonland. When the milling is done, move on to Draw.</p></div>';
+ else if(active.rad>0)
+  h+='<p class="small">☢ '+esc(active.name)+" has "+active.rad+" rad counter"+(active.rad===1?"":"s")
+   +" — they trigger at the start of their next upkeep: mill that many, lose 1 life and remove a rad counter per nonland milled.</p>";
+ h+='<div class="row"><button class="btn btn-gold" data-act="mtg-next-phase" style="flex:2;padding:16px;font-size:17px">'
+  +(g.phaseIdx<MTG_PHASES.length-1?"Next phase: "+MTG_PHASES[g.phaseIdx+1]+" →":"End turn → "
+    +esc(g.players[(g.activeIdx+1)%g.players.length].name))+"</button>"
+  +'<button class="btn" data-act="mtg-pass">Pass turn ⏭</button></div></div>';
+ return h;
+}
+function mtgCounterBox(idx,label,sub,value,k,bad){
+ return '<div class="mtg-counter '+(bad?"bad":"")+'"><div class="cl">'+label+'</div>'
+  +(sub?'<div class="cs">'+sub+"</div>":"")
+  +'<div class="step"><button data-act="mtg-counter" data-id="'+idx+'" data-k="'+k+'" data-d="-1" aria-label="'+label+' down">−</button>'
+  +'<span class="cv">'+value+'</span>'
+  +'<button data-act="mtg-counter" data-id="'+idx+'" data-k="'+k+'" data-d="1" aria-label="'+label+' up">+</button></div></div>';
+}
+function mtgPlayerCard(g,p,i){
+ var isCmdr=mtgIsCmdr(g),warns=mtgWarnings(g,p);
+ var h='<section class="mtg-card '+(i===g.activeIdx?"active":"")
+  +(isCmdr&&g.tableMode&&i<2?" rotated":"")+'" aria-label="'+esc(p.name)+' tracker">'
+  +'<div style="height:9px;background:'+mtgAccent(p)+'"></div><div class="head">'
+  +'<div class="row" style="align-items:flex-start"><div style="flex:3;min-width:0">'
+  +'<div class="pname">'+(i===g.activeIdx?"★ ":"")+esc(p.name)+"</div>"
+  +(isCmdr?'<div class="cmdr">'+(p.commander?esc(p.commander):"Commander not named")+"</div>":"")
+  +'</div>'+mtgPips(p.colors)+"</div>"
+  +'<div class="row" style="justify-content:flex-start;margin-top:8px">'
+  +(i===g.activeIdx?'<span class="chip" style="border-color:var(--gold2);color:var(--gold2)">ACTIVE — '+MTG_PHASES[g.phaseIdx].toUpperCase()+"</span>"
+                   :'<button class="chip" data-act="mtg-set-active" data-id="'+i+'" style="color:var(--ink)">Make active</button>')
+  +(p.monarch?'<span class="chip" style="border-color:var(--gold2);color:var(--gold2)">👑 MONARCH</span>':"")
+  +(p.initiative?'<span class="chip" style="border-color:var(--glow);color:var(--glow)">INITIATIVE</span>':"")
+  +"</div></div>";
+ warns.forEach(function(w){h+='<div class="mtg-warn">⚠ '+esc(w)+"</div>";});
+ h+='<div class="mtg-life '+(p.life<=0?"low":"")+'" data-life-for="'+i+'" aria-label="Life total">'+p.life+"</div>"
+  +'<div class="mtg-lifebtns">'
+  +[[-5,"−5","minus"],[-1,"−1","minus"],[1,"+1","plus"],[5,"+5","plus"]].map(function(b){
+    return '<button class="'+b[2]+'" data-act="mtg-life" data-hold="1" data-id="'+i+'" data-d="'+b[0]
+     +'" aria-label="'+esc(p.name)+" life "+b[1]+'">'+b[1]+"</button>";
+   }).join("")+"</div>"
+  +'<p class="small center" style="margin:7px 0 0">Tap, or press and hold to keep counting.</p>';
+ /* Always-visible totals strip */
+ h+='<div class="mtg-totals">'
+  +'<span class="chip '+(p.poison>=10?"bad":"")+'">☠ Poison '+p.poison+"/10</span>"
+  +'<span class="chip">☢ Rad '+p.rad+"</span>";
+ if(isCmdr){
+  h+='<span class="chip">Tax +'+(p.tax*2)+" ("+p.tax+" cast"+(p.tax===1?"":"s")+")</span>"
+   +'<span class="chip '+(mtgCmdMax(p)>=21?"bad":"")+'">Cmdr dmg taken: '
+   +g.players.map(function(q,j){return j===i?null:esc(q.name)+" "+(p.cmdDmg[j]||0);})
+      .filter(Boolean).join(" · ")+"</span>";
+ }else{
+  h+='<span class="chip">🏆 Wins '+p.wins+"/2</span>";
+  if(g.showExtra)h+='<span class="chip">⚡ Energy '+p.energy+'</span><span class="chip">✦ Experience '+p.exp+"</span>";
+ }
+ h+="</div>";
+ /* Counter controls */
+ h+='<div class="mtg-counters">'
+  +mtgCounterBox(i,"☠ Poison","10 counters loses",p.poison,"poison",p.poison>=10)
+  +mtgCounterBox(i,"☢ Rad","mills at upkeep",p.rad,"rad",false);
+ if(isCmdr)
+  h+=mtgCounterBox(i,"Commander tax","+"+(p.tax*2)+" to recast · "+p.tax+" cast"+(p.tax===1?"":"s"),p.tax,"tax",false)
+   +'<div class="mtg-counter"><div class="cl">👑 Monarch / Initiative</div>'
+   +'<div class="cs">One holder at a time — tap to claim, tap again to drop.</div>'
+   +'<div class="row" style="margin-top:8px"><button class="btn '+(p.monarch?"btn-gold":"")+'" data-act="mtg-monarch" data-id="'+i+'" aria-pressed="'+p.monarch+'">👑 '+(p.monarch?"Monarch":"Take crown")+"</button>"
+   +'<button class="btn '+(p.initiative?"btn-gold":"")+'" data-act="mtg-initiative" data-id="'+i+'" aria-pressed="'+p.initiative+'">'+(p.initiative?"Has initiative":"Take initiative")+"</button></div></div>";
+ else{
+  if(g.showExtra)
+   h+=mtgCounterBox(i,"⚡ Energy","",p.energy,"energy",false)
+    +mtgCounterBox(i,"✦ Experience","",p.exp,"exp",false);
+  h+=mtgCounterBox(i,"🏆 Games won","best of 3 · first to 2",p.wins,"wins",false);
+ }
+ h+="</div></section>";
+ return h;
+}
+function mtgMatrix(g){
+ var h='<div class="panel"><div class="eyebrow" style="color:#ff9d9d">Commander damage matrix</div>'
+  +'<h2 style="font-size:23px;margin:6px 0">21 from one commander is lethal</h2>'
+  +'<p class="small">Combat damage only. Tapping + here also takes that life off the defending player; − undoes both. '
+  +'Every total is also shown on each player\'s card and in the scoreboard above.</p>';
+ g.players.forEach(function(p,i){
+  h+='<h3 style="font-size:19px;margin:16px 0 2px">'+esc(p.name)+" has taken</h3>";
+  g.players.forEach(function(q,j){
+   if(j===i)return;
+   var v=p.cmdDmg[j]||0;
+   h+='<div class="mtg-matrix-row '+(v>=21?"bad":"")+'"><span class="src">from <b>'+esc(q.name)+"'s</b> commander"
+    +(q.commander?' <span class="small">('+esc(q.commander)+")</span>":"")
+    +(v>=21?' <span class="warn">— lethal!</span>':v>=16?' <span class="warn">— '+(21-v)+" from lethal</span>":"")
+    +'</span><span class="step"><button data-act="mtg-cmd" data-id="'+i+'" data-src="'+j+'" data-d="-1" aria-label="One less commander damage from '+esc(q.name)+' to '+esc(p.name)+'">−</button>'
+    +'<span class="cv">'+v+"/21</span>"
+    +'<button data-act="mtg-cmd" data-id="'+i+'" data-src="'+j+'" data-d="1" aria-label="One more commander damage from '+esc(q.name)+' to '+esc(p.name)+'">+</button></span></div>';
+  });
+ });
+ return h+"</div>";
+}
+function vMtgPlay(){
+ var g=mtgGame();
+ if(!g)return vMtgChoose();
+ var isCmdr=mtgIsCmdr(g);
+ var h=topbar("Magic: The Gathering — "+(isCmdr?"Commander":"Standard"),
+  g.players.length+" players · "+(isCmdr?"40":"20")+" starting life · turn "+g.turn);
+ var matchWinner=!isCmdr?g.players.filter(function(p){return p.wins>=2;})[0]:null;
+ if(matchWinner)h+='<div class="vil-ready"><div class="eyebrow">Hey! Listen!</div>'
+  +'<h2 class="black" style="font-size:36px;margin:4px 0">🏆 '+esc(matchWinner.name)+" wins the match</h2>"
+  +'<p style="margin:0">Final tally: '+g.players.map(function(p){return esc(p.name)+" "+p.wins;}).join(" · ")
+  +". Shuffle up for a rematch below.</p></div>";
+ h+=mtgScoreboard(g);
+ h+=mtgPhasePanel(g);
+ h+='<div class="mtg-grid '+(isCmdr&&g.tableMode?"table":"")+'">'
+  +g.players.map(function(p,i){return mtgPlayerCard(g,p,i);}).join("")+"</div>";
+ if(isCmdr)h+=mtgMatrix(g);
+ h+='<div class="panel"><h2 style="font-size:21px">Game controls</h2>';
+ if(!isCmdr)
+  h+='<button class="mtg-toggle '+(g.showExtra?"on":"")+'" data-act="mtg-toggle-extra" aria-pressed="'+!!g.showExtra+'">'
+   +'<span class="tick">✓</span><span><b style="font-family:Cinzel,serif">Track energy &amp; experience counters</b>'
+   +'<span class="small" style="display:block">⚡ energy and ✦ experience steppers on every player.</span></span></button>';
+ if(isCmdr)
+  h+='<button class="mtg-toggle '+(g.tableMode?"on":"")+'" data-act="mtg-toggle-table" aria-pressed="'+!!g.tableMode+'">'
+   +'<span class="tick">✓</span><span><b style="font-family:Cinzel,serif">Table mode — rotate the far side</b>'
+   +'<span class="small" style="display:block">Two-column grid with the first two seats turned 180°, so the players across the table can read their own totals.</span></span></button>';
+ h+='<div class="row" style="margin-top:10px">'
+  +'<button class="btn btn-gold" data-act="mtg-next-game">'
+  +(isCmdr?"Next game — reset life & counters":"Next game — reset life, keep wins tally")+"</button>"
+  +'<button class="btn '+(g.confirmReset?"btn-blood":"")+'" data-act="mtg-reset">'
+  +(g.confirmReset?"Tap again to reset everything":"Reset game"+(isCmdr?"":" (wins too)"))+"</button></div>"
+  +'<div class="row" style="margin-top:10px"><button class="btn" data-act="mtg-format" data-id="'+g.format+'">New setup — players & names</button>'
+  +'<button class="btn" data-act="go" data-id="mtg">Change format</button></div>'
+  +'<p class="small" style="margin:12px 0 0">'
+  +(isCmdr?"Commander tax is +2 for each previous cast from the command zone — tap the tax counter each time a commander is cast from there."
+          :"Between games of a match, the player who lost the last game chooses who plays first.")
+  +" Rad counters: at upkeep, mill that many cards, lose 1 life and remove a rad counter for each nonland milled.</p></div>";
+ h+=mtgBottom('<button class="btn" data-act="go" data-id="mtg">← Format</button>');
+ return h;
+}
+function mtgResetCounters(g,keepWins){
+ var startLife=mtgIsCmdr(g)?40:20;
+ g.players.forEach(function(p){
+  var wins=p.wins;
+  p.life=startLife;p.poison=0;p.rad=0;p.energy=0;p.exp=0;p.tax=0;
+  p.monarch=false;p.initiative=false;p.cmdDmg={};
+  p.wins=keepWins?wins:0;
+ });
+ g.phaseIdx=0;g.turn=1;g.confirmReset=false;
+}
+function mtgRadToast(g){
+ var a=g.players[g.activeIdx];
+ if(g.phaseIdx===1&&a.rad>0)
+  toast("☢ "+a.name+": mill "+a.rad+" at upkeep — lose 1 life and remove a rad counter per nonland milled.");
+}
+
 /* ============ GENERIC COMPANION ============ */
 function fmtTime(sec){var m=Math.floor(sec/60),s=sec%60;return m+":"+(s<10?"0":"")+s;}
 function vGeneric(){
@@ -1366,6 +1815,10 @@ function render(){
  else if(S.screen==="lairs")html=vLairs();
  else if(S.screen==="villainous")html=vVillainousPicker();
  else if(S.screen.indexOf("villain:")===0)html=vVillainTracker(S.screen.slice(8));
+ else if(S.screen==="mtg")html=vMtgChoose();
+ else if(S.screen==="mtg-count")html=vMtgCount();
+ else if(S.screen==="mtg-setup")html=vMtgSetup();
+ else if(S.screen==="mtg-play")html=vMtgPlay();
  else if(S.screen==="generic")html=vGeneric();
  else html=vLibrary();
  app.innerHTML=html;
@@ -1377,11 +1830,13 @@ function render(){
 }
 function clamp(v,lo,hi){return Math.max(lo,Math.min(hi,v));}
 document.addEventListener("click",function(e){
+ if(Date.now()<mtgHoldSuppressUntil&&e.target.closest&&e.target.closest("[data-hold]"))return;
  if(e.target.closest&&e.target.closest("#lair-grid")){lairGridTap(e);return;}
  var el=e.target.closest("[data-act]");if(!el)return;
  var act=el.getAttribute("data-act"),id=el.getAttribute("data-id"),d=parseInt(el.getAttribute("data-d")||"0",10);
  var r=S.raven;
  if(S.screen==="raven"&&r.wizard&&r.wizard.stage==="entry")readWizForm();
+ if(S.screen==="mtg-setup")readMtgSetupForm();
  switch(act){
   case "go":S.screen=id;window.scrollTo(0,0);break;
   case "hint-off":S.hintOff=true;break;
@@ -1529,6 +1984,132 @@ document.addEventListener("click",function(e){
    else{delete S.villainous.byId[vr.id];vilProg(vr);S.villainous.confirmReset=false;
     toast(vr.name+" starts a fresh scheme.");}
    break;
+  /* Magic: The Gathering */
+  case "mtg-format":
+   S.mtg.format=id;
+   var mtgEx=S.mtg[id];
+   S.mtg.draft={format:id,count:mtgEx&&mtgEx.players?mtgEx.players.length:(id==="commander"?4:2),
+    players:null,firstPlayer:null,showExtra:mtgEx?!!mtgEx.showExtra:false};
+   S.screen="mtg-count";window.scrollTo(0,0);break;
+  case "mtg-resume":S.mtg.format=id;S.screen="mtg-play";window.scrollTo(0,0);break;
+  case "mtg-count":S.mtg.draft.count=parseInt(id,10);break;
+  case "mtg-back-count":readMtgSetupForm();S.screen="mtg-count";window.scrollTo(0,0);break;
+  case "mtg-count-continue":
+   var md=S.mtg.draft,mdEx=S.mtg[md.format],mdOld=md.players||[];
+   md.players=[];
+   for(var mpi=0;mpi<md.count;mpi++){
+    var msrc=mdOld[mpi]||(mdEx&&mdEx.players?mdEx.players[mpi]:null);
+    md.players.push({name:msrc?msrc.name:("Player "+(mpi+1)),
+     commander:msrc?(msrc.commander||""):"",
+     colors:msrc?(msrc.colors||[]).slice():[]});
+   }
+   if(md.firstPlayer!=null&&md.firstPlayer>=md.count)md.firstPlayer=null;
+   S.screen="mtg-setup";window.scrollTo(0,0);break;
+  case "mtg-color":
+   readMtgSetupForm();
+   var mcp=S.mtg.draft.players[parseInt(id,10)],mc=el.getAttribute("data-c"),mci=mcp.colors.indexOf(mc);
+   if(mci>=0)mcp.colors.splice(mci,1);
+   else if(mc==="C")mcp.colors=["C"];
+   else{mcp.colors=mcp.colors.filter(function(c){return c!=="C";});mcp.colors.push(mc);
+    mcp.colors.sort(function(a,b){return "WUBRGC".indexOf(a)-"WUBRGC".indexOf(b);});}
+   break;
+  case "mtg-random-first":
+   if(S.screen==="mtg-setup"){
+    readMtgSetupForm();
+    S.mtg.draft.firstPlayer=Math.floor(Math.random()*S.mtg.draft.players.length);
+    toast("🎲 "+((S.mtg.draft.players[S.mtg.draft.firstPlayer].name||"").trim()
+      ||("Player "+(S.mtg.draft.firstPlayer+1)))+" plays first!");
+   }else{
+    var mg0=mtgGame();if(!mg0)break;
+    mg0.activeIdx=Math.floor(Math.random()*mg0.players.length);
+    mg0.firstPlayer=mg0.activeIdx;mg0.phaseIdx=0;mg0.confirmReset=false;
+    toast("🎲 "+mg0.players[mg0.activeIdx].name+" plays first!");
+   }
+   break;
+  case "mtg-toggle-extra":
+   if(S.screen==="mtg-setup"){readMtgSetupForm();S.mtg.draft.showExtra=!S.mtg.draft.showExtra;}
+   else{var mg1=mtgGame();if(mg1)mg1.showExtra=!mg1.showExtra;}
+   break;
+  case "mtg-start":
+   readMtgSetupForm();
+   var sd=S.mtg.draft,sCmdr=sd.format==="commander";
+   var sPlayers=sd.players.map(function(p,i){
+    return mtgPlayer((p.name||"").trim()||("Player "+(i+1)),(p.commander||"").trim(),p.colors,sCmdr?40:20);
+   });
+   S.mtg[sd.format]=freshMtgGame(sd.format,sPlayers,sd.showExtra,sd.firstPlayer);
+   S.mtg.format=sd.format;S.screen="mtg-play";window.scrollTo(0,0);
+   toast(sPlayers[S.mtg[sd.format].activeIdx].name+" plays first. Hey! Listen — good game!");
+   break;
+  case "mtg-life":
+   var mg2=mtgGame();if(!mg2)break;
+   var mlp=mg2.players[parseInt(id,10)];mlp.life+=d;mg2.confirmReset=false;
+   if(mlp.life<=0)toast("⚠ "+mlp.name+" is at "+mlp.life+" life — lethal.");
+   break;
+  case "mtg-counter":
+   var mg3=mtgGame();if(!mg3)break;
+   var mk=el.getAttribute("data-k"),mcp2=mg3.players[parseInt(id,10)];
+   mcp2[mk]=clamp((mcp2[mk]||0)+d,0,99);mg3.confirmReset=false;
+   if(mk==="poison"&&mcp2.poison>=10)toast("☠ "+mcp2.name+" has "+mcp2.poison+" poison — 10 loses the game.");
+   if(mk==="wins"&&d>0&&mcp2.wins>=2)toast("🏆 "+mcp2.name+" wins the match "+mcp2.wins+"–"
+     +mg3.players.filter(function(p){return p!==mcp2;}).map(function(p){return p.wins;}).join("/")+"!");
+   break;
+  case "mtg-rad-nonland":
+   var mg4=mtgGame();if(!mg4)break;
+   var mrp=mg4.players[mg4.activeIdx];
+   if(mrp.rad>0){mrp.rad--;mrp.life--;
+    toast("☢ Nonland milled: "+mrp.name+" loses 1 life ("+mrp.life+") and removes a rad counter ("+mrp.rad+" left).");}
+   break;
+  case "mtg-phase":
+   var mg5=mtgGame();if(!mg5)break;
+   mg5.phaseIdx=parseInt(id,10);mg5.confirmReset=false;mtgRadToast(mg5);break;
+  case "mtg-next-phase":
+   var mg6=mtgGame();if(!mg6)break;
+   if(mg6.phaseIdx<MTG_PHASES.length-1)mg6.phaseIdx++;
+   else{mg6.phaseIdx=0;mg6.activeIdx=(mg6.activeIdx+1)%mg6.players.length;mg6.turn++;}
+   mg6.confirmReset=false;mtgRadToast(mg6);break;
+  case "mtg-pass":
+   var mg7=mtgGame();if(!mg7)break;
+   mg7.activeIdx=(mg7.activeIdx+1)%mg7.players.length;mg7.phaseIdx=0;mg7.turn++;mg7.confirmReset=false;
+   toast(mg7.players[mg7.activeIdx].name+"'s turn — untap!");
+   mtgRadToast(mg7);break;
+  case "mtg-set-active":
+   var mg8=mtgGame();if(!mg8)break;
+   mg8.activeIdx=parseInt(id,10);mg8.phaseIdx=0;mg8.confirmReset=false;break;
+  case "mtg-cmd":
+   var mg9=mtgGame();if(!mg9)break;
+   var mdef=mg9.players[parseInt(id,10)],msrcIdx=parseInt(el.getAttribute("data-src"),10);
+   var mold=mdef.cmdDmg[msrcIdx]||0,mnew=clamp(mold+d,0,99);
+   mdef.cmdDmg[msrcIdx]=mnew;mdef.life-=(mnew-mold);mg9.confirmReset=false;
+   if(mnew>=21)toast("⚠ "+mdef.name+" has taken "+mnew+" commander damage from "
+     +mg9.players[msrcIdx].name+"'s commander — 21 is lethal.");
+   break;
+  case "mtg-monarch":
+   var mg10=mtgGame();if(!mg10)break;
+   var mmi=parseInt(id,10),mwas=mg10.players[mmi].monarch;
+   mg10.players.forEach(function(p){p.monarch=false;});
+   mg10.players[mmi].monarch=!mwas;
+   if(mg10.players[mmi].monarch)toast("👑 "+mg10.players[mmi].name+" is the monarch.");
+   break;
+  case "mtg-initiative":
+   var mg11=mtgGame();if(!mg11)break;
+   var mii=parseInt(id,10),miwas=mg11.players[mii].initiative;
+   mg11.players.forEach(function(p){p.initiative=false;});
+   mg11.players[mii].initiative=!miwas;
+   if(mg11.players[mii].initiative)toast(mg11.players[mii].name+" takes the initiative.");
+   break;
+  case "mtg-toggle-table":
+   var mg12=mtgGame();if(mg12)mg12.tableMode=!mg12.tableMode;break;
+  case "mtg-next-game":
+   var mg13=mtgGame();if(!mg13)break;
+   mtgResetCounters(mg13,true);
+   toast(mtgIsCmdr(mg13)?"Fresh game — 40 life each. Randomize who plays first!"
+     :"Next game — 20 life each, wins tally kept. Loser of the last game chooses who plays first.");
+   window.scrollTo(0,0);break;
+  case "mtg-reset":
+   var mg14=mtgGame();if(!mg14)break;
+   if(!mg14.confirmReset){mg14.confirmReset=true;toast("Reset the whole game? Tap the button again to confirm.");}
+   else{mtgResetCounters(mg14,false);toast("Game reset — fresh totals for everybody.");window.scrollTo(0,0);}
+   break;
   /* Generic */
   case "g-round":S.generic.round=Math.max(1,S.generic.round+d);break;
   case "g-phase":S.generic.phaseIdx=(S.generic.phaseIdx+1)%S.generic.phases.length;
@@ -1558,6 +2139,7 @@ document.addEventListener("change",function(e){
   S.generic.players[parseInt(t.getAttribute("data-name-idx"),10)].name=t.value;save();return;
  }
  if(t.id==="g-notes"){S.generic.notes=t.value;save();return;}
+ if(t.classList&&t.classList.contains("mtg-setup-input")){readMtgSetupForm();save();return;}
  if(t.id==="w-title"||t.id==="w-event-text"){readWizForm();save();return;}
 });
 document.addEventListener("keydown",function(e){
@@ -1565,6 +2147,39 @@ document.addEventListener("keydown",function(e){
   e.preventDefault();
   var b=document.querySelector('[data-act="vil-add-exp"]');if(b)b.click();
  }
+});
+
+/* Press-and-hold on MTG life buttons: hold to keep counting, release to settle. */
+var mtgHoldTimer=null,mtgHoldInt=null,mtgHoldFired=false,mtgHoldSuppressUntil=0;
+function mtgHoldClear(){
+ if(mtgHoldTimer){clearTimeout(mtgHoldTimer);mtgHoldTimer=null;}
+ if(mtgHoldInt){clearInterval(mtgHoldInt);mtgHoldInt=null;}
+}
+document.addEventListener("pointerdown",function(e){
+ var el=e.target.closest?e.target.closest("[data-hold]"):null;
+ if(!el)return;
+ mtgHoldFired=false;
+ var idx=parseInt(el.getAttribute("data-id"),10),d=parseInt(el.getAttribute("data-d"),10);
+ mtgHoldTimer=setTimeout(function(){
+  mtgHoldInt=setInterval(function(){
+   var g=mtgGame();if(!g||!g.players[idx]){mtgHoldClear();return;}
+   g.players[idx].life+=d;g.confirmReset=false;mtgHoldFired=true;save();
+   document.querySelectorAll('[data-life-for="'+idx+'"]').forEach(function(n){
+    n.textContent=g.players[idx].life;
+    n.classList.toggle("low",g.players[idx].life<=0);
+   });
+  },110);
+ },480);
+});
+function mtgHoldEnd(){
+ var fired=mtgHoldFired;
+ mtgHoldClear();mtgHoldFired=false;
+ if(fired){mtgHoldSuppressUntil=Date.now()+400;save();render();}
+}
+document.addEventListener("pointerup",mtgHoldEnd);
+document.addEventListener("pointercancel",mtgHoldEnd);
+document.addEventListener("contextmenu",function(e){
+ if(e.target.closest&&e.target.closest("[data-hold]"))e.preventDefault();
 });
 render();
 </script>
