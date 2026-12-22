@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <title>Navi — Board Game Companion</title>
-<meta name="description" content="Navi, your game-night guide: Horrified: Ravenloft with card scanning, the wider Horrified family, and a generic companion for any other game.">
+<meta name="description" content="Navi, your game-night guide: Horrified: Ravenloft with card scanning, the wider Horrified family, a Lairs digital map sheet, and a generic companion for any other game.">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0a0e1c">
 <meta name="mobile-web-app-capable" content="yes">
@@ -120,6 +120,44 @@ table.scores td{padding:8px 4px;border-bottom:1px solid rgba(201,164,92,.18);ver
 .terror-track i{width:26px;height:34px;clip-path:polygon(22% 0,78% 0,100% 24%,100% 100%,0 100%,0 24%);
   background:rgba(255,255,255,.09);display:block}
 .terror-track i.on{background:linear-gradient(180deg,var(--blood2),var(--blood))}
+/* ---- Lairs map sheet ---- */
+.lair-sheet{background:
+  radial-gradient(90% 60% at 20% 0%,rgba(255,248,225,.75),rgba(255,248,225,0) 60%),
+  radial-gradient(70% 50% at 90% 100%,rgba(160,110,55,.28),rgba(160,110,55,0) 65%),
+  linear-gradient(180deg,#f3e5c3,#ead6ab 55%,#e2c892);
+  color:#33241a;border:1px solid #a98d5a;border-radius:8px;padding:12px 14px 14px;margin:12px 0;
+  box-shadow:inset 0 0 0 3px rgba(120,90,40,.16),inset 0 0 60px rgba(150,105,50,.28),0 14px 34px rgba(0,0,0,.5)}
+.lair-sheet h2{color:#4a3320}
+.lair-reminder{font-style:italic;color:#6b4a2a;font-size:16.5px}
+.lair-grid{display:block;width:100%;height:auto;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;cursor:pointer}
+.lair-seg{display:flex;gap:8px}
+.lair-seg button{flex:1;border-radius:8px;border:1.5px solid #8a6b48;background:rgba(255,250,235,.45);color:#4a3320;
+  font-family:Cinzel,serif;font-weight:900;font-size:15px;padding:7px 6px;min-height:40px}
+.lair-seg button.on{background:#5b4028;color:#f3e5c3;border-color:#43301f}
+.lair-ctl{display:flex;gap:8px;flex-wrap:wrap}
+.lair-ctl button{flex:1;min-width:104px;border-radius:8px;border:1.5px solid #8a6b48;background:rgba(255,250,235,.45);color:#4a3320;
+  font-family:Cinzel,serif;font-weight:700;font-size:14.5px;padding:10px 8px;min-height:46px}
+.lair-ctl button:disabled{opacity:.38}
+.lair-ctl button.danger{background:#8e1f2c;border-color:#5e121d;color:#fbeedd}
+.lair-readout{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.lair-readout span{border:1.5px solid rgba(122,90,52,.55);border-radius:999px;padding:3px 10px;
+  font-family:Cinzel,serif;font-weight:700;font-size:12.5px;color:#4a3320;background:rgba(255,250,235,.4)}
+.lair-legend{display:grid;grid-template-columns:repeat(3,1fr);gap:7px 10px;margin-top:12px;
+  border-top:2px solid rgba(122,90,52,.5);padding-top:12px}
+.lair-legend div{display:flex;align-items:center;gap:7px;font-size:14.5px;color:#4a3320;line-height:1.2}
+.lair-legend svg{flex:none}
+.lair-tools{position:sticky;bottom:calc(8px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:30;
+  background:linear-gradient(180deg,#232c4e,#141b36);border:1px solid var(--line);border-radius:16px;
+  padding:8px;box-shadow:0 16px 38px rgba(0,0,0,.65);margin-top:14px}
+.lair-toolhint{font-size:14.5px;color:var(--gold2);text-align:center;margin:0 2px 7px;line-height:1.3}
+.lair-palette{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.lair-tool{border-radius:11px;border:1.5px solid rgba(201,164,92,.4);background:rgba(0,0,0,.32);color:var(--ink);
+  padding:5px 2px;min-height:54px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+  font-family:Cinzel,serif;font-weight:700;font-size:11.5px;line-height:1.1}
+.lair-tool svg{display:block}
+.lair-tool.on{background:linear-gradient(180deg,#f3e5c3,#e2c892);color:#33241a;border-color:var(--gold2);
+  box-shadow:0 0 0 2px rgba(232,207,150,.55),0 4px 14px rgba(0,0,0,.45)}
+@media (max-width:480px){.lair-legend{grid-template-columns:repeat(2,1fr)}.lair-tool{font-size:10.5px;min-height:52px}}
 @media (max-width:480px){body{font-size:18px}.wizstep{font-size:21px}.hero img{height:190px}}
 </style>
 </head>
@@ -231,9 +269,13 @@ function freshBox(){return {phase:"setup",players:2,difficulty:2,monsters:[],fre
 function freshGeneric(name,players,phases){var ps=[];for(var i=0;i<(players||2);i++)ps.push({name:"Player "+(i+1),score:0});
  return {name:name||"Any Other Game",players:ps,round:1,activeIdx:0,phaseIdx:0,
  phases:phases&&phases.length?phases:["Setup","Take turns","Score","End of round"],notes:"",timerSec:0,timerOn:false};}
+function freshLairMap(){var cells=[];for(var i=0;i<36;i++)cells.push({k:0,c:"",v:0});
+ return {cells:cells,edges:{},tracker:null,history:[]};}
+function freshLairs(){return {slot:0,tool:"tracker",maps:[freshLairMap(),freshLairMap()],confirmClear:false};}
 var S;
 try{S=JSON.parse(localStorage.getItem(KEY))||null;}catch(e){S=null;}
-if(!S||S.v!==1)S={v:1,screen:"library",hintOff:false,raven:freshRaven(),boxes:{},generic:freshGeneric(),custom:[],genericFor:null};
+if(!S||S.v!==1)S={v:1,screen:"library",hintOff:false,raven:freshRaven(),boxes:{},generic:freshGeneric(),custom:[],genericFor:null,lairs:freshLairs()};
+if(!S.lairs||!S.lairs.maps||S.lairs.maps.length<2)S.lairs=freshLairs();
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
 function toast(msg){var t=document.getElementById("toast");t.innerHTML='<div class="toast">'+esc(msg)+"</div>";
@@ -273,6 +315,14 @@ function vLibrary(){
   +'<div class="small" style="color:#d8c9a3">Scan a Monster card and Navi walks you through the whole Monster Phase, step by step.</div></div></div>'
   +'<button class="btn btn-blood btn-big" data-act="go" data-id="raven">'
   +(r.phase==="play"?"Continue your Ravenloft game — turn "+r.turn:"Enter Barovia")+"</button>";
+ var lm=S.lairs.maps[S.lairs.slot],lknown=lm.cells.filter(function(c){return c.k;}).length;
+ h+='<h2 style="font-size:16px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim);margin:28px 0 4px">Also on the table</h2>'
+  +'<button class="gamecard" data-act="go" data-id="lairs" style="background:linear-gradient(180deg,#f3e5c3,#e2c892);color:#33241a;border-color:#a98d5a">'
+  +'<span class="coffin-chip" style="background:#5b4028;color:#f3e5c3">MAP SHEET</span>'
+  +'<span class="t" style="display:block;margin-top:7px">Lairs</span>'
+  +'<span class="d" style="display:block;color:#6b4a2a">The paper map, on your phone: draw walls, mark what you find, and move your tracker through the maze you discover.'
+  +(lknown>0?' <b>Map in progress — '+lknown+" space"+(lknown===1?"":"s")+" known"
+    +(lm.tracker!=null?", tracker at "+lairCoord(lm.tracker):"")+".</b>":"")+"</span></button>";
  h+='<h2 style="font-size:16px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim);margin:28px 0 4px">The rest of the Horrified shelf</h2>';
  BOXES.forEach(function(b){
   var st=S.boxes[b.id];
@@ -633,6 +683,223 @@ function vBox(id){
  return h;
 }
 
+/* ============ LAIRS MAP SHEET ============ */
+function lairCoord(i){return "ABCDEF".charAt(Math.floor(i/6))+((i%6)+1);}
+function lairMap(){return S.lairs.maps[S.lairs.slot];}
+var LAIR_TOOLS=[
+ {id:"tracker",label:"Tracker",hint:"Tracker: tap a space to move your marker there. Visited spaces stay shaded."},
+ {id:"known",label:"Known ○",hint:"Known: tap a space to draw (or remove) its Known circle. A circle with nothing else means Empty."},
+ {id:"edge",label:"Wall / Open",hint:"Wall / Open: tap right on a border — 1st tap draws a wall, 2nd marks it confirmed open (dashed), 3rd clears it."},
+ {id:"start",label:"Start S",hint:"Start: tap the space the Builder names. Your tracker begins there."},
+ {id:"exit",label:"Exit E",hint:"Exit: tap the space where you found the Exit."},
+ {id:"chest",label:"Chest",hint:"Chest: tap the space where you found a Chest."},
+ {id:"monster",label:"Monster",hint:"Monster: tap its space to draw the square, just like the paper sheet."},
+ {id:"trap",label:"Trap",hint:"Trap: tap its space to draw the triangle, just like the paper sheet."},
+ {id:"shade",label:"Shade in",hint:"Shade in: tap a Chest, Monster, or Trap once it's opened, defeated, or disarmed. Tap again to un-shade."},
+ {id:"erase",label:"Erase",hint:"Erase: tap the middle of a space to clear it, or tap a border to clear that wall / open mark."}
+];
+function lairSymbol(c,cx,cy,scale,color){
+ var done=(c==="chest-open"||c==="monster-done"||c==="trap-done");
+ var fill=done?"rgba(51,36,26,.78)":"none";
+ var g='<g transform="translate('+cx+" "+cy+") scale("+scale+')" stroke="'+color+'" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">';
+ if(c==="start"||c==="exit")
+  g+='<text x="0" y="13" text-anchor="middle" font-family="Cinzel,Georgia,serif" font-weight="900" font-size="38" fill="'+color+'" stroke="none">'+(c==="start"?"S":"E")+"</text>";
+ else if(c==="monster"||c==="monster-done")
+  g+='<rect x="-19" y="-19" width="38" height="38" fill="'+fill+'"/>';
+ else if(c==="trap"||c==="trap-done")
+  g+='<polygon points="-23,-16 23,-16 0,23" fill="'+fill+'"/>';
+ else if(c==="chest"||c==="chest-open")
+  g+='<path d="M-23,-3 A23,17 0 0 1 23,-3 L23,20 L-23,20 Z" fill="'+fill+'"/>'
+   +'<path d="M-23,-3 L23,-3" fill="none"/>'
+   +'<path d="M-9,-15 L-9,20 M9,-15 L9,20" fill="none" stroke-width="3"/>'
+   +'<rect x="-4.5" y="-8" width="9" height="12" fill="'+(done?"rgba(243,229,195,.9)":color)+'" stroke="none"/>';
+ return g+"</g>";
+}
+function lairToolIcon(id){
+ var inner="";
+ if(id==="tracker")inner='<ellipse cx="-13" cy="-6" rx="11" ry="5" fill="rgba(143,227,255,.75)" transform="rotate(-24 -13 -6)"/>'
+  +'<ellipse cx="13" cy="-6" rx="11" ry="5" fill="rgba(143,227,255,.75)" transform="rotate(24 13 -6)"/>'
+  +'<circle cx="0" cy="2" r="10" fill="#dff6ff" stroke="#4aa3c7" stroke-width="3"/><circle cx="0" cy="2" r="3.5" fill="#4aa3c7"/>';
+ else if(id==="known")inner='<ellipse cx="0" cy="0" rx="17" ry="15" fill="none" stroke="currentColor" stroke-width="3.5" transform="rotate(-5)"/>';
+ else if(id==="edge")inner='<path d="M-20,-9 L20,-9" stroke="currentColor" stroke-width="8" stroke-linecap="round"/>'
+  +'<path d="M-20,11 L20,11" stroke="#7d9b63" stroke-width="4" stroke-dasharray="8 7" stroke-linecap="round"/>';
+ else if(id==="shade")inner='<rect x="-15" y="-15" width="30" height="30" fill="currentColor" opacity=".8"/>'
+  +'<path d="M-8,0 L-2,7 L10,-8" fill="none" stroke="#f3e5c3" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>';
+ else if(id==="erase")inner='<path d="M-19,11 L1,-17 L18,-5 L-2,15 Z" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"/>'
+  +'<path d="M-11,4 L6,14" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/>'
+  +'<path d="M-20,20 L20,20" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/>';
+ else inner=lairSymbol(id,0,0,0.82,"currentColor");
+ return '<svg width="34" height="34" viewBox="-25 -25 50 50" aria-hidden="true">'+inner+"</svg>";
+}
+function lairCompass(){
+ return '<svg width="54" height="54" viewBox="-33 -33 66 66" aria-hidden="true" style="flex:none">'
+  +'<circle cx="0" cy="0" r="29" fill="none" stroke="#8a6b48" stroke-width="2"/>'
+  +'<polygon points="0,-27 5,0 0,27 -5,0" fill="#5b4028"/>'
+  +'<polygon points="-27,0 0,5 27,0 0,-5" fill="rgba(91,64,40,.55)"/>'
+  +'<circle cx="0" cy="0" r="3.5" fill="#f3e5c3" stroke="#5b4028" stroke-width="1.5"/>'
+  +'<text x="0" y="-19" text-anchor="middle" font-family="Cinzel,serif" font-weight="900" font-size="11" fill="#f3e5c3">N</text>'
+  +'<text x="21" y="4" text-anchor="middle" font-family="Cinzel,serif" font-weight="900" font-size="10" fill="#5b4028">E</text>'
+  +'<text x="0" y="26" text-anchor="middle" font-family="Cinzel,serif" font-weight="900" font-size="10" fill="#5b4028">S</text>'
+  +'<text x="-21" y="4" text-anchor="middle" font-family="Cinzel,serif" font-weight="900" font-size="10" fill="#5b4028">W</text></svg>';
+}
+function lairCounts(m){
+ var n={chest:0,monster:0,trap:0,known:0};
+ m.cells.forEach(function(c){if(c.k)n.known++;
+  if(c.c.indexOf("chest")===0)n.chest++;
+  if(c.c.indexOf("monster")===0)n.monster++;
+  if(c.c.indexOf("trap")===0)n.trap++;});
+ return n;
+}
+function lairGridSVG(m){
+ var O=52,C=100,h='<svg class="lair-grid" id="lair-grid" viewBox="0 0 680 680" role="application" '
+  +'aria-label="Lairs map grid, rows A to F, columns 1 to 6. Select a tool below, then tap the map to draw."><title>Lairs map</title>';
+ for(var col=0;col<6;col++)
+  h+='<text x="'+(O+col*C+50)+'" y="36" text-anchor="middle" font-family="Cinzel,serif" font-weight="900" font-size="25" fill="#5b4028">'+(col+1)+"</text>";
+ for(var row=0;row<6;row++)
+  h+='<text x="27" y="'+(O+row*C+59)+'" text-anchor="middle" font-family="Cinzel,serif" font-weight="900" font-size="25" fill="#5b4028">'+"ABCDEF".charAt(row)+"</text>";
+ h+='<rect x="'+O+'" y="'+O+'" width="600" height="600" fill="#e9d6ac"/>';
+ for(var i=0;i<36;i++){
+  var r=Math.floor(i/6),c=i%6,x=O+c*C,y=O+r*C,cell=m.cells[i];
+  var fill=cell.k?"#f6ead0":"#e0c896";
+  h+='<rect x="'+x+'" y="'+y+'" width="'+C+'" height="'+C+'" fill="'+fill+'" stroke="#9a7a52" stroke-width="2"/>';
+  if(cell.v)h+='<rect x="'+(x+3)+'" y="'+(y+3)+'" width="'+(C-6)+'" height="'+(C-6)+'" fill="rgba(190,130,45,.20)"/>';
+  h+='<text x="'+(x+9)+'" y="'+(y+22)+'" font-family="Cinzel,serif" font-weight="700" font-size="14" fill="rgba(91,64,40,.55)">'+lairCoord(i)+"</text>";
+  if(cell.k)
+   h+='<ellipse cx="'+(x+50)+'" cy="'+(y+52)+'" rx="35" ry="32" fill="rgba(255,252,240,.28)" stroke="#3a2a1c" stroke-width="3.5" opacity=".88" transform="rotate(-4 '+(x+50)+" "+(y+52)+')"/>';
+  if(cell.c)h+=lairSymbol(cell.c,x+50,y+52,1,"#33241a");
+  if(m.tracker===i){
+   h+='<rect x="'+(x+5)+'" y="'+(y+5)+'" width="'+(C-10)+'" height="'+(C-10)+'" fill="none" stroke="#b8860b" stroke-width="4" rx="8"/>'
+    +'<g transform="translate('+(x+76)+" "+(y+26)+')">'
+    +'<ellipse cx="-15" cy="-7" rx="13" ry="6" fill="rgba(120,200,240,.65)" transform="rotate(-24 -15 -7)"/>'
+    +'<ellipse cx="15" cy="-7" rx="13" ry="6" fill="rgba(120,200,240,.65)" transform="rotate(24 15 -7)"/>'
+    +'<circle cx="0" cy="0" r="14" fill="#e8f8ff" stroke="#4aa3c7" stroke-width="3.5"/>'
+    +'<circle cx="0" cy="0" r="5" fill="#ffffff"/><circle cx="0" cy="0" r="2.4" fill="#2b7ea6"/></g>';
+  }
+ }
+ Object.keys(m.edges).forEach(function(key){
+  var p=key.slice(1).split("-"),a=parseInt(p[0],10),b=parseInt(p[1],10),x1,y1,x2,y2,horiz=key.charAt(0)==="h";
+  if(horiz){x1=O+b*C;x2=x1+C;y1=y2=O+a*C;}else{x1=x2=O+b*C;y1=O+a*C;y2=y1+C;}
+  if(m.edges[key]==="w"){
+   h+='<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="#33241a" stroke-width="12" stroke-linecap="round"/>';
+   [0.25,0.5,0.75].forEach(function(t){
+    var tx=x1+(x2-x1)*t,ty=y1+(y2-y1)*t;
+    h+=horiz?'<line x1="'+tx+'" y1="'+(ty-5)+'" x2="'+tx+'" y2="'+(ty+5)+'" stroke="rgba(243,229,195,.5)" stroke-width="2.5"/>'
+            :'<line x1="'+(tx-5)+'" y1="'+ty+'" x2="'+(tx+5)+'" y2="'+ty+'" stroke="rgba(243,229,195,.5)" stroke-width="2.5"/>';});
+  }else{
+   h+='<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="#5f7d4f" stroke-width="6" stroke-dasharray="13 11" stroke-linecap="round" opacity=".92"/>'
+    +'<circle cx="'+((x1+x2)/2)+'" cy="'+((y1+y2)/2)+'" r="6" fill="#f6ead0" stroke="#5f7d4f" stroke-width="3"/>';
+  }
+ });
+ h+='<rect x="'+O+'" y="'+O+'" width="600" height="600" fill="none" stroke="#43301f" stroke-width="16"/>'
+  +'<rect x="'+(O+11)+'" y="'+(O+11)+'" width="578" height="578" fill="none" stroke="rgba(243,229,195,.4)" stroke-width="2.5"/></svg>';
+ return h;
+}
+function lairLegendItem(icon,label){
+ return '<div><svg width="34" height="34" viewBox="-25 -25 50 50" aria-hidden="true">'+icon+"</svg><span>"+label+"</span></div>";
+}
+function vLairs(){
+ var L=S.lairs,m=lairMap(),n=lairCounts(m);
+ var tool=LAIR_TOOLS.filter(function(t){return t.id===L.tool;})[0]||LAIR_TOOLS[0];
+ var h=topbar("Lairs","Digital map sheet — draw what you discover.");
+ h+='<div class="lair-sheet"><div class="row" style="align-items:center">'
+  +'<div style="flex:3"><h2 class="black" style="font-size:38px;line-height:1">Lairs</h2>'
+  +'<div style="font-family:Cinzel,serif;font-weight:700;letter-spacing:.3em;font-size:11.5px;color:#6b4a2a">MAP SHEET</div></div>'
+  +lairCompass()+"</div>"
+  +'<p class="lair-reminder" style="margin:6px 0 0">Always draw the space before you move in!</p>';
+ h+='<div class="lair-seg" style="margin-top:10px" role="group" aria-label="Choose map slot">'
+  +[0,1].map(function(s){return '<button data-act="lair-slot" data-id="'+s+'" class="'+(L.slot===s?"on":"")+'">Map '+(s+1)+"</button>";}).join("")+"</div>";
+ h+='<div class="lair-readout"><span>Tracker: '+(m.tracker!=null?lairCoord(m.tracker):"not placed")+"</span>"
+  +"<span>Known "+n.known+"/36</span><span>Chests "+n.chest+"/3</span>"
+  +"<span>Monsters "+n.monster+"/3</span><span>Traps "+n.trap+"/3</span></div>";
+ h+=lairGridSVG(m);
+ h+='<div class="lair-legend">'
+  +lairLegendItem('<ellipse cx="0" cy="0" rx="17" ry="15" fill="none" stroke="#33241a" stroke-width="3.5" transform="rotate(-5)"/>',"Known space — circle alone = Empty")
+  +lairLegendItem('<path d="M-21,0 L21,0" stroke="#33241a" stroke-width="9" stroke-linecap="round"/>',"Wall")
+  +lairLegendItem('<path d="M-21,0 L21,0" stroke="#5f7d4f" stroke-width="5" stroke-dasharray="9 8" stroke-linecap="round"/>',"Confirmed open — no wall")
+  +lairLegendItem(lairSymbol("monster",0,0,0.8,"#33241a"),"Monster")
+  +lairLegendItem(lairSymbol("trap",0,0,0.8,"#33241a"),"Trap")
+  +lairLegendItem(lairSymbol("chest",0,0,0.8,"#33241a"),"Chest")
+  +lairLegendItem(lairSymbol("start",0,0,0.8,"#33241a"),"Start")
+  +lairLegendItem(lairSymbol("exit",0,0,0.8,"#33241a"),"Exit")
+  +lairLegendItem(lairSymbol("monster-done",0,0,0.8,"#33241a"),"Shaded in = opened / defeated / disarmed")
+  +lairLegendItem('<rect x="-18" y="-18" width="36" height="36" fill="rgba(190,130,45,.35)" stroke="#9a7a52" stroke-width="2"/>',"Visited space")
+  +lairLegendItem(lairToolIcon("tracker").replace(/<svg[^>]*>|<\/svg>/g,""),"Your tracker")
+  +"</div>";
+ h+='<div class="lair-ctl" style="margin-top:14px">'
+  +'<button data-act="lair-undo" '+(m.history.length?"":"disabled")+">↩ Undo</button>"
+  +'<button data-act="lair-clear" class="'+(L.confirmClear?"danger":"")+'">'
+  +(L.confirmClear?"Tap again to clear Map "+(L.slot+1):"Clear Map "+(L.slot+1))+"</button></div>"
+  +'<p class="small" style="color:#6b4a2a;margin:10px 0 0">Saves on this phone — each player draws their own map on their own phone. Map 2 is just a spare sheet.</p>'
+  +"</div>";
+ h+='<div class="lair-tools"><p class="lair-toolhint">'+esc(tool.hint)+'</p><div class="lair-palette">'
+  +LAIR_TOOLS.map(function(t){
+    return '<button class="lair-tool '+(L.tool===t.id?"on":"")+'" data-act="lair-tool" data-id="'+t.id+'" aria-pressed="'+(L.tool===t.id)+'">'
+     +lairToolIcon(t.id)+esc(t.label)+"</button>";}).join("")
+  +"</div></div>";
+ return h;
+}
+function lairPushHistory(m){
+ m.history.push(JSON.stringify({cells:m.cells,edges:m.edges,tracker:m.tracker}));
+ if(m.history.length>60)m.history.shift();
+}
+function lairTap(row,col,edgeKey,edgeDist,outer){
+ var L=S.lairs,m=lairMap(),idx=row*6+col,cell=m.cells[idx],tool=L.tool;
+ L.confirmClear=false;
+ if(tool==="edge"){
+  if(outer){toast("The outer wall is always there — no need to draw it.");return;}
+  if(!edgeKey){toast("Tap right on a border between two spaces.");return;}
+  lairPushHistory(m);
+  if(!m.edges[edgeKey])m.edges[edgeKey]="w";
+  else if(m.edges[edgeKey]==="w")m.edges[edgeKey]="o";
+  else delete m.edges[edgeKey];
+  return;
+ }
+ if(tool==="erase"&&edgeKey&&m.edges[edgeKey]&&edgeDist<=26){
+  lairPushHistory(m);delete m.edges[edgeKey];return;
+ }
+ if(tool==="tracker"){
+  if(m.tracker===idx&&cell.v)return;
+  lairPushHistory(m);m.tracker=idx;cell.v=1;return;
+ }
+ if(tool==="known"){
+  lairPushHistory(m);cell.k=cell.k?0:1;return;
+ }
+ if(tool==="shade"){
+  var pairs={chest:"chest-open","chest-open":"chest",monster:"monster-done","monster-done":"monster",trap:"trap-done","trap-done":"trap"};
+  if(!pairs[cell.c]){toast("Shade in a Chest, Monster, or Trap once it's dealt with.");return;}
+  lairPushHistory(m);cell.c=pairs[cell.c];cell.k=1;return;
+ }
+ if(tool==="erase"){
+  if(!cell.k&&!cell.c&&!cell.v&&m.tracker!==idx)return;
+  lairPushHistory(m);m.cells[idx]={k:0,c:"",v:0};
+  if(m.tracker===idx)m.tracker=null;
+  return;
+ }
+ /* feature tools: start / exit / chest / monster / trap */
+ if(cell.c===tool&&cell.k)return;
+ lairPushHistory(m);
+ if(tool==="start"||tool==="exit")
+  m.cells.forEach(function(c){if(c.c===tool)c.c="";});
+ cell.c=tool;cell.k=1;
+ if(tool==="start"&&m.tracker==null){m.tracker=idx;cell.v=1;}
+}
+function lairGridTap(e){
+ var svg=document.getElementById("lair-grid");if(!svg)return;
+ var rect=svg.getBoundingClientRect();
+ var x=(e.clientX-rect.left)/rect.width*680,y=(e.clientY-rect.top)/rect.height*680;
+ var gx=x-52,gy=y-52;
+ if(gx<0||gy<0||gx>=600||gy>=600)return;
+ var col=Math.floor(gx/100),row=Math.floor(gy/100),fx=gx-col*100,fy=gy-row*100;
+ var sides=[{d:fy,key:row>0?"h"+row+"-"+col:null,outer:row===0},
+            {d:100-fy,key:row<5?"h"+(row+1)+"-"+col:null,outer:row===5},
+            {d:fx,key:col>0?"v"+row+"-"+col:null,outer:col===0},
+            {d:100-fx,key:col<5?"v"+row+"-"+(col+1):null,outer:col===5}];
+ sides.sort(function(a,b){return a.d-b.d;});
+ var near=sides[0],edgeKey=near.d<=30?near.key:null,outer=near.d<=30&&near.outer;
+ lairTap(row,col,edgeKey,near.d,outer);
+ save();render();
+}
+
 /* ============ GENERIC COMPANION ============ */
 function fmtTime(sec){var m=Math.floor(sec/60),s=sec%60;return m+":"+(s<10?"0":"")+s;}
 function vGeneric(){
@@ -672,6 +939,7 @@ function render(){
  else if(S.screen==="add-game")html=vAddGame();
  else if(S.screen==="raven")html=S.raven.phase==="setup"?vRavenSetup():vRavenPlay();
  else if(S.screen.indexOf("box:")===0)html=vBox(S.screen.slice(4));
+ else if(S.screen==="lairs")html=vLairs();
  else if(S.screen==="generic")html=vGeneric();
  else html=vLibrary();
  app.innerHTML=html;
@@ -683,16 +951,17 @@ function render(){
 }
 function clamp(v,lo,hi){return Math.max(lo,Math.min(hi,v));}
 document.addEventListener("click",function(e){
+ if(e.target.closest&&e.target.closest("#lair-grid")){lairGridTap(e);return;}
  var el=e.target.closest("[data-act]");if(!el)return;
  var act=el.getAttribute("data-act"),id=el.getAttribute("data-id"),d=parseInt(el.getAttribute("data-d")||"0",10);
  var r=S.raven;
  if(S.screen==="raven"&&r.wizard&&r.wizard.stage==="entry")readWizForm();
  switch(act){
-  case "go":S.screen=id;break;
+  case "go":S.screen=id;window.scrollTo(0,0);break;
   case "hint-off":S.hintOff=true;break;
-  case "open-box":boxState(id);S.screen="box:"+id;break;
-  case "open-generic":S.generic=freshGeneric("Any Other Game",2,null);S.screen="generic";break;
-  case "open-custom":var cg=S.custom[parseInt(id,10)];S.generic=freshGeneric(cg.name,cg.players,cg.phases);S.screen="generic";break;
+  case "open-box":boxState(id);S.screen="box:"+id;window.scrollTo(0,0);break;
+  case "open-generic":S.generic=freshGeneric("Any Other Game",2,null);S.screen="generic";window.scrollTo(0,0);break;
+  case "open-custom":var cg=S.custom[parseInt(id,10)];S.generic=freshGeneric(cg.name,cg.players,cg.phases);S.screen="generic";window.scrollTo(0,0);break;
   case "add-game-save":
    var name=document.getElementById("ag-name").value.trim();
    if(!name){toast("Give the game a name first.");return;}
@@ -777,6 +1046,20 @@ document.addEventListener("click",function(e){
    if(st6.frenzyId===id){var al=st6.monsters.filter(function(x){return !st6.defeated[x];});st6.frenzyId=al.length?al[0]:null;}
    toast("Defeated! Terror −1.");break;
   case "b-undefeat":var st7=boxState(S.screen.slice(4));delete st7.defeated[id];break;
+  /* Lairs map sheet */
+  case "lair-tool":S.lairs.tool=id;S.lairs.confirmClear=false;break;
+  case "lair-slot":S.lairs.slot=parseInt(id,10);S.lairs.confirmClear=false;break;
+  case "lair-undo":var lm0=lairMap();
+   if(lm0.history.length){var snap=JSON.parse(lm0.history.pop());
+    lm0.cells=snap.cells;lm0.edges=snap.edges;lm0.tracker=snap.tracker;}
+   S.lairs.confirmClear=false;break;
+  case "lair-clear":
+   if(!S.lairs.confirmClear){S.lairs.confirmClear=true;toast("Clear Map "+(S.lairs.slot+1)+"? Tap the button again to confirm.");}
+   else{var lm1=lairMap();lairPushHistory(lm1);
+    var hist=lm1.history;S.lairs.maps[S.lairs.slot]=freshLairMap();
+    S.lairs.maps[S.lairs.slot].history=hist;S.lairs.confirmClear=false;
+    toast("Fresh map sheet. Undo can still bring the old one back.");}
+   break;
   /* Generic */
   case "g-round":S.generic.round=Math.max(1,S.generic.round+d);break;
   case "g-phase":S.generic.phaseIdx=(S.generic.phaseIdx+1)%S.generic.phases.length;
