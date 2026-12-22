@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <title>Navi — Board Game Companion</title>
-<meta name="description" content="Navi, your game-night guide: Horrified: Ravenloft with card scanning, the wider Horrified family, a Lairs digital map sheet, and a generic companion for any other game.">
+<meta name="description" content="Navi, your game-night guide: Horrified: Ravenloft with card scanning, the wider Horrified family, a Lairs digital map sheet, a Villainous progress tracker, and a generic companion for any other game.">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0a0e1c">
 <meta name="mobile-web-app-capable" content="yes">
@@ -166,6 +166,59 @@ details.shelf[open]>summary .chev{transform:rotate(180deg)}
 details.shelf .gamecard{margin:0 0 12px}
 .lair-exit{width:100%;margin-top:8px;min-height:54px;font-size:16px}
 @media (prefers-reduced-motion:reduce){details.shelf>summary .chev{transition:none}}
+
+/* ---- Villainous ---- */
+.vil-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:12px;margin:12px 0}
+.vil-card{display:block;width:100%;text-align:left;border-radius:14px;border:1px solid var(--line);overflow:hidden;
+  background:linear-gradient(180deg,var(--parch),var(--parch2));color:var(--dark-ink);padding:0;box-shadow:0 12px 28px rgba(0,0,0,.45)}
+.vil-card .band{display:flex;align-items:center;gap:11px;padding:13px 15px;color:#fdf6e3}
+.vil-seal{width:46px;height:46px;flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  background:rgba(0,0,0,.38);border:2px solid rgba(253,246,227,.75);font-family:Cinzel,serif;font-weight:900;font-size:19px;color:#fdf6e3}
+.vil-card .nm{font-family:"Pirata One",Cinzel,serif;font-size:27px;line-height:1.05}
+.vil-card .film{font-family:Cinzel,serif;font-size:11px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;opacity:.85}
+.vil-card .obj{display:block;padding:12px 15px 15px;font-size:16.5px;line-height:1.35}
+.vil-card .obj .small{color:#6b5636}
+.vil-banner{border-radius:14px 14px 0 0;padding:20px 18px 16px;color:#fdf6e3;margin:-18px -18px 16px}
+.vil-banner h2{font-family:"Pirata One",Cinzel,serif;font-weight:400;font-size:44px;line-height:1.02}
+.vil-locs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0}
+.vil-loc{border-radius:12px;border:2px solid #a98d5a;background:rgba(255,255,255,.4);color:var(--dark-ink);
+  padding:14px 8px;min-height:104px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;text-align:center}
+.vil-loc .tick{width:34px;height:34px;border-radius:50%;border:2.5px solid #8a6b48;display:flex;align-items:center;justify-content:center;
+  font-family:Cinzel,serif;font-weight:900;font-size:18px;color:transparent;background:rgba(255,255,255,.5)}
+.vil-loc.on{color:#fdf6e3;border-color:rgba(0,0,0,.35)}
+.vil-loc.on .tick{background:#fdf6e3;color:#2a1d12;border-color:#fdf6e3}
+.vil-loc .ln{font-family:Cinzel,serif;font-weight:700;font-size:14.5px;line-height:1.2}
+.vil-loc .ls{font-size:13.5px;font-style:italic;opacity:.85;line-height:1.2}
+.vil-check{display:flex;width:100%;text-align:left;align-items:flex-start;gap:12px;border-radius:12px;border:1.5px solid #a98d5a;
+  background:rgba(255,255,255,.4);color:var(--dark-ink);padding:14px 15px;margin:8px 0}
+.vil-check .tick{width:32px;height:32px;flex:none;border-radius:50%;border:2.5px solid #8a6b48;display:flex;align-items:center;justify-content:center;
+  font-family:Cinzel,serif;font-weight:900;color:transparent;background:rgba(255,255,255,.55);margin-top:1px}
+.vil-check.on{background:rgba(63,98,18,.16);border-color:#3f6212}
+.vil-check.on .tick{background:#3f6212;border-color:#3f6212;color:#f7ead0}
+.vil-check .t{font-family:Cinzel,serif;font-weight:700;font-size:17.5px;line-height:1.25}
+.vil-check .d{font-size:15.5px;color:#6b5636;line-height:1.35}
+.vil-check.on .t{text-decoration:line-through;text-decoration-thickness:1.5px}
+.vil-del{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid #a98d5a;background:rgba(255,255,255,.45);color:#8e1f2c;font-size:17px}
+.vil-ready{border:2px solid var(--gold2);background:linear-gradient(180deg,rgba(232,207,150,.28),rgba(201,164,92,.14));
+  border-radius:14px;padding:16px 18px;margin:14px 0;box-shadow:0 0 26px rgba(232,207,150,.35)}
+.vil-steps{margin:10px 0 0;padding:0;list-style:none;counter-reset:vilstep}
+.vil-steps li{counter-increment:vilstep;display:flex;gap:12px;margin:11px 0;align-items:flex-start}
+.vil-steps li::before{content:counter(vilstep);flex:none;width:34px;height:34px;border-radius:50%;border:2px solid var(--gold);
+  color:var(--gold2);font-family:Cinzel,serif;font-weight:900;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.3)}
+.vil-quick{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.vil-quick button{flex:1;min-width:64px;border-radius:10px;border:1.5px solid #a98d5a;background:rgba(255,255,255,.5);
+  color:var(--dark-ink);font-family:Cinzel,serif;font-weight:900;font-size:16px;padding:10px 6px}
+.vil-bottom{position:sticky;bottom:calc(8px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:30;
+  display:flex;gap:8px;background:linear-gradient(180deg,#232c4e,#141b36);border:1px solid var(--line);border-radius:16px;
+  padding:8px;box-shadow:0 16px 38px rgba(0,0,0,.65);margin-top:16px}
+.vil-bottom .btn{flex:1;min-height:54px}
+.exp-row{display:flex;width:100%;text-align:left;align-items:center;gap:12px;border-radius:12px;border:1px solid var(--line);
+  background:rgba(0,0,0,.25);color:var(--ink);padding:12px 14px;margin:8px 0}
+.exp-row .dot{width:40px;height:40px;flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-family:Cinzel,serif;font-weight:900;color:#fdf6e3;border:2px solid rgba(253,246,227,.6)}
+.exp-row .t{font-family:Cinzel,serif;font-weight:700;font-size:18px}
+.exp-row .d{font-size:15.5px;color:var(--dim);line-height:1.3}
+@media (max-width:560px){.vil-locs{grid-template-columns:repeat(2,1fr)}.vil-banner h2{font-size:38px}}
 @media (max-width:480px){.lair-legend{grid-template-columns:repeat(2,1fr)}.lair-tool{font-size:10.5px;min-height:52px}}
 @media (max-width:480px){body{font-size:18px}.wizstep{font-size:21px}.hero img{height:190px}}
 </style>
@@ -281,10 +334,12 @@ function freshGeneric(name,players,phases){var ps=[];for(var i=0;i<(players||2);
 function freshLairMap(){var cells=[];for(var i=0;i<36;i++)cells.push({k:0,c:"",v:0});
  return {cells:cells,edges:{},tracker:null,history:[]};}
 function freshLairs(){return {slot:0,tool:"tracker",maps:[freshLairMap(),freshLairMap()],confirmClear:false};}
+function freshVillainous(){return {current:null,byId:{},confirmReset:false};}
 var S;
 try{S=JSON.parse(localStorage.getItem(KEY))||null;}catch(e){S=null;}
-if(!S||S.v!==1)S={v:1,screen:"library",hintOff:false,raven:freshRaven(),boxes:{},generic:freshGeneric(),custom:[],genericFor:null,lairs:freshLairs()};
+if(!S||S.v!==1)S={v:1,screen:"library",hintOff:false,raven:freshRaven(),boxes:{},generic:freshGeneric(),custom:[],genericFor:null,lairs:freshLairs(),villainous:freshVillainous()};
 if(!S.lairs||!S.lairs.maps||S.lairs.maps.length<2)S.lairs=freshLairs();
+if(!S.villainous||!S.villainous.byId)S.villainous=freshVillainous();
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
 function toast(msg){var t=document.getElementById("toast");t.innerHTML='<div class="toast">'+esc(msg)+"</div>";
@@ -338,6 +393,22 @@ function vLibrary(){
    +(st&&st.phase==="play"?' <span class="good">Game in progress — turn '+st.turn+".</span>":"")+"</span></button>";
  });
  h+="</details>";
+
+ var vilCur=S.villainous.current?villain(S.villainous.current):null;
+ h+='<details class="shelf"><summary><span style="flex:1">'
+  +'<span style="display:block;font-family:Cinzel,serif;font-weight:900;font-size:21px">Villainous</span>'
+  +'<span class="small" style="display:block;font-family:\'EB Garamond\',Georgia,serif;font-weight:400">Base game six · expansions inside'
+  +(vilCur?' — <span class="good">scheme in progress: '+esc(vilCur.name)+" · "+vilPct(vilCur)+"%</span>":"")
+  +'</span></span><span class="chev" aria-hidden="true">▾</span></summary>';
+ if(vilCur)
+  h+='<button class="gamecard" data-act="vil-pick" data-id="'+vilCur.id+'" style="background:linear-gradient(120deg,'+vilCur.color+","+vilCur.color2+');color:#fdf6e3;border-color:rgba(253,246,227,.4)">'
+   +'<span class="coffin-chip" style="background:rgba(0,0,0,.45);color:#fdf6e3">RESUME SCHEME · '+vilPct(vilCur)+'%</span>'
+   +'<span class="t" style="display:block;margin-top:7px">'+esc(vilCur.name)+'</span>'
+   +'<span class="d" style="display:block;color:rgba(253,246,227,.88)">'+esc(vilCur.objective)+"</span></button>";
+ h+='<button class="gamecard" data-act="go" data-id="villainous">'
+  +'<span class="coffin-chip" style="background:#4b1d7a;color:#e9d5ff">PICK YOUR VILLAIN</span>'
+  +'<span class="t" style="display:block;margin-top:7px">Villainous</span>'
+  +'<span class="d" style="display:block">Maleficent, Jafar, Ursula, Captain Hook, Prince John, and the Queen of Hearts — each with their own objective tracker, plus every expansion villain.</span></button></details>';
  var lm=S.lairs.maps[S.lairs.slot],lknown=lm.cells.filter(function(c){return c.k;}).length;
  h+='<details class="shelf"><summary><span style="flex:1">'
   +'<span style="display:block;font-family:Cinzel,serif;font-weight:900;font-size:21px">Lairs</span>'
@@ -921,6 +992,338 @@ function lairGridTap(e){
  save();render();
 }
 
+
+/* ============ VILLAINOUS ============ */
+var VILLAINS_BASE=[
+ {id:"maleficent",name:"Maleficent",film:"Sleeping Beauty",mono:"M",color:"#3b1470",color2:"#14532d",
+  objective:"Start your turn with a Curse at each of the four locations in your realm.",
+  winCheck:"At the very start of your turn — before you move — check all four locations. A Curse standing in every one wins the game on the spot.",
+  tip:"Curses are fragile: heroes and Fate effects can strip them off a location. The fourth Curse is the hard one — opponents get a full round to break your set before your next turn, so time it when Fate actions are scarce.",
+  fateTip:"Expect to be Fated hard once three Curses are down. When you Fate someone else, aim at whoever is closest to winning — a hero covering their best actions buys your Curses a round to survive.",
+  locTitle:"A Curse at each location",locNote:"Tap a location when a Curse is standing there. Tap again if it gets removed.",
+  locations:[["forbidden","Forbidden Mountains","Curse here"],["cottage","Briar Rose's Cottage","Curse here"],
+             ["forest","The Forest","Curse here"],["castle","King Stefan's Castle","Curse here"]]},
+ {id:"jafar",name:"Jafar",film:"Aladdin",mono:"J",color:"#7f1d1d",color2:"#292524",
+  objective:"Get the Magic Lamp to Sultan's Palace, then Hypnotize the Genie there.",
+  winCheck:"At the start of your turn, the Magic Lamp must be at Sultan's Palace with the Genie under your control. Check before you move — if both hold, you win.",
+  tip:"Two fetch quests at once: the Lamp has to travel, and the Genie has to be found and controlled. Move Items and Allies deliberately, and don't Hypnotize until the Lamp is safely in the Palace.",
+  fateTip:"Opponents will Fate you to bury the Lamp or steal your moment. Fate the leader back: heroes in their realm cover actions and slow every scheme, including yours being raced.",
+  milestones:[["lamp-find","Find the Magic Lamp","Dig through your deck and Fate until the Lamp is in your realm."],
+              ["lamp-palace","Move the Magic Lamp to Sultan's Palace","The Lamp must end up in the Palace — and stay there."],
+              ["genie-find","Find the Genie","He hides in the Fate deck; someone may have to Fate you to reveal him."],
+              ["genie-hypnotize","Hypnotize the Genie at Sultan's Palace","Bring him under your control with the Lamp in the Palace."]]},
+ {id:"ursula",name:"Ursula",film:"The Little Mermaid",mono:"U",color:"#2b1055",color2:"#134e4a",
+  objective:"Start your turn with both the Trident and the Crown at Ursula's Lair.",
+  winCheck:"At the very start of your turn — before you move — both the Trident and the Crown must be sitting in Ursula's Lair. If they are, you win.",
+  tip:"Two treasures, one destination. Binding Contracts and careful Item movement do the hauling; guard the Lair once the first treasure lands, because everyone can see what you're building.",
+  fateTip:"Once one treasure is home, expect Fate to try to pry it loose. Return the favour on the leader — a well-placed hero can stall a rival scheme for a whole round.",
+  milestones:[["trident-find","Find the Trident","Search it out of the decks and into your realm."],
+              ["crown-find","Find the Crown","The second treasure — same hunt, second prize."]],
+  locTitle:"At Ursula's Lair",locNote:"Tap each treasure once it has been moved into Ursula's Lair.",
+  locations:[["trident-lair","The Trident","at Ursula's Lair"],["crown-lair","The Crown","at Ursula's Lair"]]},
+ {id:"captain-hook",name:"Captain Hook",film:"Peter Pan",mono:"H",color:"#1e3a5f",color2:"#7f1d1d",
+  objective:"Unlock Never Land, find Peter Pan, and defeat him at the Jolly Roger.",
+  winCheck:"No waiting for your next turn here: the moment Peter Pan is defeated at the Jolly Roger, you win. Still glance at your objective at the start of each turn so the final blow is never a surprise.",
+  tip:"The slowest fuse in the base game: the map itself is locked, then the boy has to be found, moved, and beaten on your ship. Build Allies early so the Vanquish is ready when Pan finally shows.",
+  fateTip:"You may need opponents to Fate you to reveal Peter Pan at all — and they'll know it. When you Fate, target the leader; you need every extra round the table will give you.",
+  milestones:[["neverland","Unlock Never Land","Open up the locked location so the hunt can begin."],
+              ["pan-find","Find Peter Pan","He comes out of the Fate deck — get him into your realm."],
+              ["pan-ship","Move Peter Pan to the Jolly Roger","He must be defeated on your ship, nowhere else."],
+              ["pan-defeat","Defeat Peter Pan at the Jolly Roger","Vanquish him there and the game is yours immediately."]]},
+ {id:"prince-john",name:"Prince John",film:"Robin Hood",mono:"PJ",color:"#14532d",color2:"#713f12",
+  objective:"Start your turn with at least 20 Power in your hoard.",
+  winCheck:"At the very start of your turn — before you move or spend a single token — count your Power. Twenty or more wins the game.",
+  tip:"Tax early, spend late. Every Power token spent is a step backwards, so hoard ruthlessly once you pass the halfway mark and let cheap cards carry the mid-game.",
+  fateTip:"Robin Hood and friends exist to rob your hoard, so expect Fate once your pile looks fat. Fate the leader to slow the race while your taxes pile up.",
+  counter:{label:"Power hoarded",max:20,unit:"Power",quick:[1,2,3]}},
+ {id:"queen-of-hearts",name:"Queen of Hearts",film:"Alice in Wonderland",mono:"Q",color:"#9f1239",color2:"#18181b",
+  objective:"Have a Wicket at each of the four locations, with every Wicket shrunk.",
+  winCheck:"At the start of your turn, survey the croquet ground: a shrunk Wicket in all four locations is your winning set — check before you move so nobody talks you out of it.",
+  tip:"Card Guards become your Wickets, then each one has to be shrunk. Spread them out early, shrink as you go, and remember a Wicket can be undone — the last location is where games are stolen.",
+  fateTip:"A nearly-complete croquet set paints a target on you. When you Fate, hit the leader — and shrink heroes who wander into your realm before they spoil the lawn.",
+  locTitle:"A shrunk Wicket at each location",locNote:"Tap a location once its Wicket is in place and shrunk. Tap again if it is enlarged or removed.",
+  locations:[["courtyard","The Courtyard","Wicket, shrunk"],["hedge","Hedge Maze","Wicket, shrunk"],
+             ["tulgey","Tulgey Wood","Wicket, shrunk"],["rabbit","White Rabbit's House","Wicket, shrunk"]]}
+];
+var VILLAIN_EXPANSIONS=[
+ {box:"Wicked to the Core",villains:[
+  {id:"evil-queen",name:"Evil Queen",mono:"EQ",color:"#581c87",color2:"#1c1917",
+   objective:"Brew poison and use it to defeat Snow White.",
+   milestones:["Play four different Ingredients","Bring Snow White into your realm","Brew enough Poison","Defeat Snow White with Poison"],
+   counter:{label:"Poison brewed",max:10,unit:"Poison"}},
+  {id:"hades",name:"Hades",mono:"Ha",color:"#1e3a5f",color2:"#0f766e",
+   objective:"Start your turn with three Titans at Mount Olympus.",
+   milestones:["Free the Titans into your realm","March the Titans toward Mount Olympus","Start your turn with three Titans there"],
+   counter:{label:"Titans at Mount Olympus",max:3,unit:"Titans"}},
+  {id:"dr-facilier",name:"Dr. Facilier",mono:"DF",color:"#3b0764",color2:"#14532d",
+   objective:"Control the Talisman, then successfully Rule New Orleans.",
+   milestones:["Play the Talisman","Seed Rule New Orleans into your Fortune pile","Reveal it and rule the city"],
+   counter:{label:"Cards in Fortune pile",max:10,unit:"cards"}}]},
+ {box:"Evil Comes Prepared",villains:[
+  {id:"scar",name:"Scar",mono:"Sc",color:"#7c2d12",color2:"#292524",
+   objective:"Start your turn with at least 15 Strength in your Succession pile.",
+   milestones:["Defeat Mufasa","Feed heroes into the Succession pile","Start your turn at 15 Strength"],
+   counter:{label:"Succession Strength",max:15,unit:"Strength",quick:[1,2,3]}},
+  {id:"yzma",name:"Yzma",mono:"Yz",color:"#6d28d9",color2:"#831843",
+   objective:"Find Kuzco hiding in the Fate decks and defeat him using Kronk.",
+   milestones:["Search the Fate decks for Kuzco","Get Kronk into position","Defeat Kuzco using Kronk"],
+   counter:{label:"Fate decks searched",max:4,unit:"decks"}},
+  {id:"ratigan",name:"Ratigan",mono:"Ra",color:"#44403c",color2:"#713f12",
+   objective:"Start your turn with the Robot Queen at Buckingham Palace — or defeat Basil if she is discarded.",
+   milestones:["Play the Robot Queen","Move her to Buckingham Palace","Start your turn with her there, or defeat Basil"],
+   counter:{label:"Scheme steps done",max:3,unit:"steps"}}]},
+ {box:"Perfectly Wretched",villains:[
+  {id:"cruella",name:"Cruella De Vil",mono:"Cr",color:"#18181b",color2:"#9f1239",
+   objective:"Start your turn with at least 99 puppies captured.",
+   milestones:["Capture puppies across your realm","Protect the captures from Fate","Start your turn at 99 puppies"],
+   counter:{label:"Puppies captured",max:99,unit:"puppies",quick:[1,5,10]}},
+  {id:"mother-gothel",name:"Mother Gothel",mono:"MG",color:"#831843",color2:"#581c87",
+   objective:"Start your turn with at least 10 Trust.",
+   milestones:["Build Trust with Rapunzel","Recover Trust when she slips toward Corona","Start your turn at 10 Trust"],
+   counter:{label:"Trust",max:10,unit:"Trust"}},
+  {id:"pete",name:"Pete",mono:"Pe",color:"#27272a",color2:"#57534e",
+   objective:"Complete the four Goals dealt to your locations.",
+   milestones:["Complete Goal 1 — rename it by adding your own below","Complete Goal 2","Complete Goal 3","Complete Goal 4"],
+   counter:{label:"Goals completed",max:4,unit:"Goals"}}]},
+ {box:"Despicable Plots",villains:[
+  {id:"gaston",name:"Gaston",mono:"Ga",color:"#991b1b",color2:"#713f12",
+   objective:"Remove all eight Obstacles from your realm.",
+   milestones:["Start clearing Obstacles","Keep the realm opening up","Remove the eighth Obstacle"],
+   counter:{label:"Obstacles removed",max:8,unit:"Obstacles"}},
+  {id:"horned-king",name:"Horned King",mono:"HK",color:"#292524",color2:"#3f6212",
+   objective:"Have a Cauldron Born at each location in your realm.",
+   milestones:["Claim the Black Cauldron","Play Ancient Soldiers","Raise a Cauldron Born at every location"],
+   counter:{label:"Cauldron Born placed",max:4,unit:"locations"}},
+  {id:"lady-tremaine",name:"Lady Tremaine",mono:"LT",color:"#134e4a",color2:"#581c87",
+   objective:"Marry Drizella or Anastasia to the Prince.",
+   milestones:["Arrange the invitation and the Ball","Bring a daughter and the Prince together","Seal the marriage"],
+   counter:{label:"Scheme steps done",max:3,unit:"steps"}}]},
+ {box:"Bigger and Badder",villains:[
+  {id:"syndrome",name:"Syndrome",mono:"Sy",color:"#1d4ed8",color2:"#18181b",
+   objective:"Defeat the Omnidroid v.10 with no heroes in your realm.",
+   milestones:["Upgrade the Omnidroid toward v.10","Clear heroes out of your realm","Defeat the Omnidroid v.10"],
+   counter:{label:"Omnidroid version",max:10,unit:"version"}},
+  {id:"lotso",name:"Lotso",mono:"Lo",color:"#9d174d",color2:"#7c2d12",
+   objective:"Gather four Strength-0 heroes and Buzz Lightyear in the Caterpillar Room.",
+   milestones:["Wear heroes down to Strength 0","Move them into the Caterpillar Room","Bring Buzz Lightyear in with them"],
+   counter:{label:"Heroes gathered (incl. Buzz)",max:5,unit:"heroes"}},
+  {id:"madam-mim",name:"Madam Mim",mono:"MM",color:"#a21caf",color2:"#14532d",
+   objective:"Defeat all of Merlin's Transformations in the duel.",
+   milestones:["Draw Merlin into the duel","Win transformation match-ups","Defeat his final form"],
+   counter:{label:"Transformations defeated",max:10,unit:"forms"}}]},
+ {box:"Filled with Fright",villains:[
+  {id:"oogie-boogie",name:"Oogie Boogie",mono:"OB",color:"#365314",color2:"#18181b",
+   objective:"Convince Jack Skellington to return to Halloween Town, then defeat him.",
+   milestones:["Lure Jack back to Halloween Town","Set your traps and dice","Defeat Jack Skellington"],
+   counter:{label:"Scheme steps done",max:3,unit:"steps"}}]},
+ {box:"Sugar and Spite",villains:[
+  {id:"king-candy",name:"King Candy",mono:"KC",color:"#be185d",color2:"#6d28d9",
+   objective:"Attach a Glitch to Vanellope, then beat her in the Sugar Rush race.",
+   milestones:["Find Vanellope","Attach a Glitch to her","Win the race past Start/Finish"],
+   counter:{label:"Scheme steps done",max:3,unit:"steps"}},
+  {id:"shere-khan",name:"Shere Khan",mono:"SK",color:"#9a3412",color2:"#292524",
+   objective:"Defeat Mowgli while no Fire tokens remain in your realm.",
+   milestones:["Find Mowgli","Put out every Fire in your realm","Defeat Mowgli with the jungle clear"],
+   counter:{label:"Scheme steps done",max:3,unit:"steps"}}]},
+ {box:"Treacherous Tides",villains:[
+  {id:"davy-jones",name:"Davy Jones",mono:"DJ",color:"#164e63",color2:"#292524",
+   objective:"Collect five Treasure tokens.",
+   milestones:["Start gathering Treasure","Guard your haul from Fate","Collect the fifth Treasure token"],
+   counter:{label:"Treasure tokens",max:5,unit:"tokens"}},
+  {id:"tamatoa",name:"Tamatoa",mono:"Ta",color:"#6d28d9",color2:"#0f766e",
+   objective:"Bring the Heart of Te Fiti and Maui's Fish Hook together at your lair.",
+   milestones:["Find the Heart of Te Fiti","Find Maui's Fish Hook","Hold both treasures at your lair"],
+   counter:{label:"Treasures at your lair",max:2,unit:"treasures"}}]}
+];
+function villain(id){
+ var i,j;
+ for(i=0;i<VILLAINS_BASE.length;i++)if(VILLAINS_BASE[i].id===id)return VILLAINS_BASE[i];
+ for(i=0;i<VILLAIN_EXPANSIONS.length;i++)for(j=0;j<VILLAIN_EXPANSIONS[i].villains.length;j++)
+  if(VILLAIN_EXPANSIONS[i].villains[j].id===id){
+   var v=VILLAIN_EXPANSIONS[i].villains[j];v.expansion=VILLAIN_EXPANSIONS[i].box;return v;}
+ return null;
+}
+function vilProg(v){
+ var by=S.villainous.byId;
+ if(!by[v.id])by[v.id]={checks:{},locs:{},counter:0,power:0,turn:1,milestones:null};
+ var pr=by[v.id];
+ if(v.expansion&&!Array.isArray(pr.milestones))
+  pr.milestones=v.milestones.map(function(m,i){return{id:"m"+i,label:m,done:false};});
+ return pr;
+}
+function vilMilestones(v,pr){
+ if(v.expansion)return pr.milestones;
+ return (v.milestones||[]).map(function(m){return{id:m[0],label:m[1],detail:m[2],done:!!pr.checks[m[0]]};});
+}
+function vilPct(v){
+ var pr=vilProg(v),ms=vilMilestones(v,pr),done=0,total=ms.length;
+ ms.forEach(function(m){if(m.done)done++;});
+ (v.locations||[]).forEach(function(l){total++;if(pr.locs[l[0]])done++;});
+ if(v.counter){total++;done+=Math.min(pr.counter,v.counter.max)/v.counter.max;}
+ if(!total)return 0;
+ return Math.round(done/total*100);
+}
+function vilReady(v){
+ var pr=vilProg(v),ms=vilMilestones(v,pr);
+ if(ms.some(function(m){return !m.done;}))return false;
+ if((v.locations||[]).some(function(l){return !pr.locs[l[0]];}))return false;
+ if(v.counter&&pr.counter<v.counter.max)return false;
+ return ms.length>0||(v.locations||[]).length>0||!!v.counter;
+}
+function vilMissing(v){
+ var pr=vilProg(v),out=[];
+ vilMilestones(v,pr).forEach(function(m){if(!m.done)out.push(m.label);});
+ (v.locations||[]).forEach(function(l){if(!pr.locs[l[0]])out.push(l[1]+" — "+l[2]);});
+ if(v.counter&&pr.counter<v.counter.max)
+  out.push((v.counter.max-pr.counter)+" more "+v.counter.unit+" ("+pr.counter+" of "+v.counter.max+")");
+ return out;
+}
+function vilCard(v){
+ var pr=S.villainous.byId[v.id],pct=pr?vilPct(v):0;
+ return '<button class="vil-card" data-act="vil-pick" data-id="'+v.id+'">'
+  +'<span class="band" style="background:linear-gradient(120deg,'+v.color+","+v.color2+')">'
+  +'<span class="vil-seal">'+v.mono+'</span><span><span class="nm" style="display:block">'+esc(v.name)+"</span>"
+  +'<span class="film">'+esc(v.film||v.expansion||"")+(pct>0?" · "+pct+"% underway":"")+"</span></span></span>"
+  +'<span class="obj">'+esc(v.objective)
+  +'<span class="small" style="display:block;margin-top:6px">'+(pct>0?"Tap to resume this scheme.":"Tap to start tracking.")+"</span></span></button>";
+}
+function vVillainousPicker(){
+ var h=topbar("Villainous","Pick your villain — Navi tracks the scheme.");
+ var cur=S.villainous.current?villain(S.villainous.current):null;
+ if(cur)h+='<div class="vil-ready"><div class="eyebrow">Scheme in progress</div>'
+  +'<h2 class="black" style="font-size:34px;margin:4px 0">'+esc(cur.name)+" · "+vilPct(cur)+'%</h2>'
+  +'<p style="margin:0 0 12px">'+esc(cur.objective)+"</p>"
+  +'<button class="btn btn-gold btn-big" data-act="vil-pick" data-id="'+cur.id+'">Resume '+esc(cur.name)+"</button></div>";
+ h+='<div class="panel parchment"><h2 class="black" style="font-size:32px">The base game six</h2>'
+  +'<p class="small" style="margin:4px 0 0">Fully built trackers: objective, milestones, progress, and the start-of-turn win check for each villain.</p>'
+  +'<div class="vil-grid">'+VILLAINS_BASE.map(vilCard).join("")+"</div></div>";
+ h+='<details class="shelf"><summary><span style="flex:1">'
+  +'<span style="display:block;font-family:Cinzel,serif;font-weight:900;font-size:21px">Expansions</span>'
+  +'<span class="small" style="display:block;font-family:\'EB Garamond\',Georgia,serif;font-weight:400">'
+  +VILLAIN_EXPANSIONS.map(function(e){return e.box;}).join(" · ")
+  +'</span></span><span class="chev" aria-hidden="true">▾</span></summary>'
+  +'<div style="padding:4px 2px 12px"><p class="small">Every expansion villain, grouped by box. Each gets an objective summary, an editable milestone checklist, and a counter.</p>';
+ VILLAIN_EXPANSIONS.forEach(function(e){
+  h+='<h3 style="font-size:17px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold2);margin:20px 0 4px">'+esc(e.box)+"</h3>";
+  e.villains.forEach(function(v){
+   v.expansion=e.box;
+   var pr=S.villainous.byId[v.id],pct=pr?vilPct(v):0;
+   h+='<button class="exp-row" data-act="vil-pick" data-id="'+v.id+'">'
+    +'<span class="dot" style="background:linear-gradient(135deg,'+v.color+","+v.color2+')">'+v.mono+"</span>"
+    +'<span style="flex:1"><span class="t" style="display:block">'+esc(v.name)
+    +(pct>0?' <span class="good" style="font-size:14px">· '+pct+"% underway</span>":"")+"</span>"
+    +'<span class="d" style="display:block">'+esc(v.objective)+"</span></span>"
+    +'<span aria-hidden="true" style="color:var(--gold2);font-size:22px">›</span></button>';
+  });
+ });
+ h+="</div></details>";
+ h+='<div class="vil-bottom"><button class="btn btn-gold" data-act="go" data-id="library">← Back to library</button></div>';
+ return h;
+}
+function vVillainTracker(id){
+ var v=villain(id);
+ if(!v)return vVillainousPicker();
+ var pr=vilProg(v),pct=vilPct(v),ready=vilReady(v),missing=vilMissing(v);
+ var h=topbar("Villainous",v.expansion?"Expansion · "+v.expansion:"Base game six");
+ h+='<div class="panel parchment"><div class="vil-banner" style="background:linear-gradient(120deg,'+v.color+","+v.color2+')">'
+  +'<div class="row" style="align-items:flex-start"><div style="flex:3">'
+  +'<div style="font-family:Cinzel,serif;font-size:11.5px;font-weight:700;letter-spacing:.26em;text-transform:uppercase;opacity:.85">'
+  +esc(v.film||v.expansion||"")+"</div><h2>"+esc(v.name)+"</h2></div>"
+  +'<div class="seal" style="background:radial-gradient(circle at 35% 30%,rgba(253,246,227,.9),rgba(201,164,92,.95) 72%);color:#2a1d12" aria-label="'+pct+' percent complete">'+pct+"%</div></div></div>"
+  +'<div class="eyebrow" style="color:#8e1f2c">Your objective</div>'
+  +'<p class="wizstep" style="margin:8px 0 12px">'+esc(v.objective)+"</p>"
+  +'<div class="bar" role="progressbar" aria-valuenow="'+pct+'" aria-valuemin="0" aria-valuemax="100"><i style="width:'+pct+"%;background:linear-gradient(90deg,"+v.color+","+v.color2+')"></i></div>'
+  +'<p class="small" style="margin:10px 0 0">'+(ready?"Every piece is in place — see the win check below."
+     :"Still to do: "+esc(missing.join(" · ")))+"</p></div>";
+ if(ready)h+='<div class="vil-ready"><div class="eyebrow">Hey! Listen!</div>'
+  +'<h2 class="black" style="font-size:36px;margin:4px 0">Your scheme is complete</h2>'
+  +'<p style="margin:0">'+esc(v.winCheck||"Check your objective at the start of your turn — if it still holds, you win.")+"</p></div>";
+ h+='<div class="panel"><div class="eyebrow" style="color:#ff9d9d">Start-of-turn win check</div>'
+  +'<p style="margin:10px 0">'+esc(v.winCheck||"At the very start of your turn — before you move — check your objective. If it is complete, you win before doing anything else.")+"</p>"
+  +'<button class="btn '+(ready?"btn-gold":"")+' btn-big" data-act="vil-check-win">'
+  +(ready?"It's the start of my turn — do I win?":"Check: am I winning yet?")+"</button></div>";
+ h+='<div class="panel parchment"><h2 class="black" style="font-size:32px">Scheme progress</h2>';
+ if(v.counter){
+  var c=v.counter;
+  h+='<div class="row" style="margin-top:10px"><div style="flex:2"><b style="font-family:Cinzel,serif;font-size:19px">'+esc(c.label)+"</b>"
+   +'<div class="small">'+pr.counter+" of "+c.max+" "+esc(c.unit)
+   +(pr.counter>=c.max?" — target reached. Hold it until the win check.":" · "+(c.max-pr.counter)+" to go.")+"</div></div>"
+   +'<div class="stepper" style="flex:none"><button data-act="vil-counter" data-d="-1" aria-label="One less">−</button>'
+   +'<span class="val" style="color:var(--dark-ink)">'+pr.counter+'</span>'
+   +'<button data-act="vil-counter" data-d="1" aria-label="One more">+</button></div></div>'
+   +'<div class="bar" style="margin:12px 0 4px"><i style="width:'+Math.round(pr.counter/c.max*100)+"%;background:linear-gradient(90deg,"+v.color+","+v.color2+')"></i></div>';
+  if(c.quick)h+='<div class="vil-quick">'+c.quick.map(function(q){
+    return '<button data-act="vil-counter" data-d="'+q+'">+'+q+"</button>";}).join("")
+   +'<button data-act="vil-counter" data-d="-5">−5</button></div>';
+  if(v.id==="prince-john"){
+   h+='<div class="row" style="margin-top:14px;justify-content:flex-start">'
+    +[5,10,15,20].map(function(t){
+      return '<span class="chip" style="'+(pr.counter>=t?"background:#14532d;color:#f7ead0;border-color:#14532d":"color:#6b5636;border-color:#a98d5a")+'">'
+       +(pr.counter>=t?"☑ ":"☐ ")+t+" Power</span>";}).join("")+"</div>";
+  }
+ }
+ if(v.locations){
+  h+='<h3 style="font-size:19px;margin-top:16px">'+esc(v.locTitle||"Locations")+"</h3>"
+   +'<p class="small" style="margin:4px 0 0">'+esc(v.locNote||"Tap a location to mark it.")+'</p><div class="vil-locs"'
+   +(v.locations.length===2?' style="grid-template-columns:repeat(2,1fr)"':"")+">"
+   +v.locations.map(function(l){
+     var on=!!pr.locs[l[0]];
+     return '<button class="vil-loc '+(on?"on":"")+'" data-act="vil-loc" data-id="'+l[0]+'" aria-pressed="'+on+'"'
+      +(on?' style="background:linear-gradient(150deg,'+v.color+","+v.color2+')"':"")
+      +'><span class="tick">✓</span><span class="ln">'+esc(l[1])+'</span><span class="ls">'+esc(l[2])+"</span></button>";
+    }).join("")+"</div>";
+ }
+ var ms=vilMilestones(v,pr);
+ if(ms.length){
+  h+='<h3 style="font-size:19px;margin-top:16px">Milestones</h3>';
+  ms.forEach(function(m,i){
+   var row='<button class="vil-check '+(m.done?"on":"")+'" style="flex:1" data-act="'
+    +(v.expansion?"vil-check-exp":"vil-check")+'" data-id="'+(v.expansion?i:m.id)+'" aria-pressed="'+m.done+'">'
+    +'<span class="tick">✓</span><span><span class="t" style="display:block">'+esc(m.label)+"</span>"
+    +(m.detail?'<span class="d" style="display:block">'+esc(m.detail)+"</span>":"")+"</span></button>";
+   if(v.expansion)h+='<div class="row" style="align-items:stretch;flex-wrap:nowrap">'+row
+    +'<button class="vil-del" data-act="vil-del-exp" data-id="'+i+'" aria-label="Delete milestone: '+esc(m.label)+'">✕</button></div>';
+   else h+=row;
+  });
+ }
+ if(v.expansion){
+  h+='<label class="fl" for="vil-new-milestone" style="color:#6b5636">Add your own milestone</label>'
+   +'<div class="row" style="flex-wrap:nowrap"><input type="text" id="vil-new-milestone" placeholder="e.g. Goal at the Steamboat: gain 6 Power" style="background:rgba(255,255,255,.6);color:var(--dark-ink);border-color:#a98d5a">'
+   +'<button class="btn btn-gold" style="flex:none" data-act="vil-add-exp">Add</button></div>'
+   +'<p class="small" style="margin:8px 0 0">Tap ✕ to remove a milestone that does not fit your game — Pete players, write your dealt Goals in here.</p>';
+ }
+ if(v.tip)h+='<details style="background:rgba(255,255,255,.35);border-color:#a98d5a;margin-top:14px"><summary>Scheme notes</summary><p>'+esc(v.tip)+"</p></details>";
+ h+="</div>";
+ h+='<div class="panel"><div class="row"><div><div class="eyebrow">Your turn</div>'
+  +'<div class="stepper" style="margin-top:8px"><button data-act="vil-turn" data-d="-1" aria-label="Turn down">−</button>'
+  +'<span class="val">'+pr.turn+'</span><button data-act="vil-turn" data-d="1" aria-label="Turn up">+</button></div></div>';
+ if(v.id!=="prince-john")
+  h+='<div><div class="eyebrow">Power tokens</div>'
+   +'<div class="stepper" style="margin-top:8px"><button data-act="vil-power" data-d="-1" aria-label="Power down">−</button>'
+   +'<span class="val">'+pr.power+'</span><button data-act="vil-power" data-d="1" aria-label="Power up">+</button></div></div>';
+ else
+  h+='<div><div class="eyebrow">Power tokens</div><p class="small" style="margin:8px 0 0">Counted in your hoard above — spending Power lowers the counter.</p></div>';
+ h+='</div><button class="btn btn-gold btn-big" data-act="vil-end-turn" style="margin-top:14px">End my turn — draw back up to 4</button>'
+  +'<ol class="vil-steps">'
+  +"<li><span><b>Check your objective first.</b> If the win check above is satisfied at the start of your turn, the game is already yours.</span></li>"
+  +"<li><span><b>Move your villain</b> to a different location in your realm.</span></li>"
+  +"<li><span><b>Do that location's available actions, top to bottom</b> — each uncovered action once, in order. Heroes cover the top actions where they stand.</span></li>"
+  +"<li><span><b>Draw back up to 4 cards</b> to end your turn.</span></li></ol></div>";
+ h+='<div class="panel"><div class="eyebrow" style="color:var(--glow)">Fate helper</div>'
+  +'<h2 style="font-size:22px;margin:6px 0">When you land on Fate</h2>'
+  +'<ol class="vil-steps">'
+  +"<li><span><b>Pick an opponent</b> — usually whoever is closest to winning.</span></li>"
+  +"<li><span><b>Reveal the top two cards</b> of that villain's Fate deck.</span></li>"
+  +"<li><span><b>Play one, discard the other.</b> A Hero goes to a location in their realm and covers its top actions; Items and Effects resolve as printed.</span></li></ol>"
+  +'<p class="small" style="margin:12px 0 0">Being Fated works the same way against you: a Hero parked on your best location shuts down its top actions until you Vanquish them. '
+  +esc(v.fateTip||"Fate the leader, and expect the same treatment once your scheme looks close.")+"</p>"
+  +'<div class="row" style="margin-top:16px"><button class="btn '+(S.villainous.confirmReset?"btn-blood":"btn-ghost")+'" data-act="vil-reset">'
+  +(S.villainous.confirmReset?"Tap again to reset "+esc(v.name):"Reset "+esc(v.name)+"'s progress")+"</button></div></div>";
+ h+='<div class="vil-bottom"><button class="btn" data-act="go" data-id="villainous">Change villain</button>'
+  +'<button class="btn btn-gold" data-act="go" data-id="library">← Back to library</button></div>';
+ return h;
+}
+
 /* ============ GENERIC COMPANION ============ */
 function fmtTime(sec){var m=Math.floor(sec/60),s=sec%60;return m+":"+(s<10?"0":"")+s;}
 function vGeneric(){
@@ -961,6 +1364,8 @@ function render(){
  else if(S.screen==="raven")html=S.raven.phase==="setup"?vRavenSetup():vRavenPlay();
  else if(S.screen.indexOf("box:")===0)html=vBox(S.screen.slice(4));
  else if(S.screen==="lairs")html=vLairs();
+ else if(S.screen==="villainous")html=vVillainousPicker();
+ else if(S.screen.indexOf("villain:")===0)html=vVillainTracker(S.screen.slice(8));
  else if(S.screen==="generic")html=vGeneric();
  else html=vLibrary();
  app.innerHTML=html;
@@ -1081,6 +1486,49 @@ document.addEventListener("click",function(e){
     S.lairs.maps[S.lairs.slot].history=hist;S.lairs.confirmClear=false;
     toast("Fresh map sheet. Undo can still bring the old one back.");}
    break;
+  /* Villainous */
+  case "vil-pick":var vv=villain(id);if(!vv)break;vilProg(vv);
+   S.villainous.current=id;S.villainous.confirmReset=false;
+   S.screen="villain:"+id;window.scrollTo(0,0);break;
+  case "vil-check":var vc=villain(S.screen.slice(8)),vcp=vilProg(vc);
+   vcp.checks[id]=!vcp.checks[id];S.villainous.confirmReset=false;break;
+  case "vil-check-exp":var ve=villain(S.screen.slice(8)),vep=vilProg(ve),vei=parseInt(id,10);
+   if(vep.milestones[vei])vep.milestones[vei].done=!vep.milestones[vei].done;
+   S.villainous.confirmReset=false;break;
+  case "vil-del-exp":var vd=villain(S.screen.slice(8)),vdp=vilProg(vd);
+   vdp.milestones.splice(parseInt(id,10),1);S.villainous.confirmReset=false;break;
+  case "vil-add-exp":var va=villain(S.screen.slice(8)),vap=vilProg(va);
+   var vinput=document.getElementById("vil-new-milestone");
+   var vlabel=vinput?vinput.value.trim():"";
+   if(!vlabel){toast("Write the milestone first.");return;}
+   vap.milestones.push({id:"c"+Date.now(),label:vlabel,done:false});
+   S.villainous.confirmReset=false;toast("Milestone added.");break;
+  case "vil-loc":var vl=villain(S.screen.slice(8)),vlp=vilProg(vl);
+   vlp.locs[id]=!vlp.locs[id];S.villainous.confirmReset=false;
+   if(vilReady(vl))toast("Every location covered — check the win at the start of your turn!");
+   break;
+  case "vil-counter":var vn=villain(S.screen.slice(8)),vnp=vilProg(vn);
+   vnp.counter=clamp(vnp.counter+d,0,vn.counter.max);S.villainous.confirmReset=false;
+   if(vnp.counter>=vn.counter.max)toast(vn.counter.label+": "+vn.counter.max+" reached. Hold it for the win check!");
+   break;
+  case "vil-power":var vp=villain(S.screen.slice(8)),vpp=vilProg(vp);
+   vpp.power=clamp(vpp.power+d,0,99);break;
+  case "vil-turn":var vt=villain(S.screen.slice(8)),vtp=vilProg(vt);
+   vtp.turn=Math.max(1,vtp.turn+d);break;
+  case "vil-end-turn":var vend=villain(S.screen.slice(8)),vendp=vilProg(vend);
+   vendp.turn++;window.scrollTo(0,0);
+   toast("Turn "+vendp.turn+" next time around — draw to 4, and check your objective first.");
+   break;
+  case "vil-check-win":var vw=villain(S.screen.slice(8));
+   if(vilReady(vw))toast("That's the win, "+vw.name+"! The realm is yours.");
+   else toast("Not yet — still to do: "+vilMissing(vw).join(" · "));
+   break;
+  case "vil-reset":var vr=villain(S.screen.slice(8));
+   if(!S.villainous.confirmReset){S.villainous.confirmReset=true;
+    toast("Reset "+vr.name+"'s progress? Tap the button again to confirm.");}
+   else{delete S.villainous.byId[vr.id];vilProg(vr);S.villainous.confirmReset=false;
+    toast(vr.name+" starts a fresh scheme.");}
+   break;
   /* Generic */
   case "g-round":S.generic.round=Math.max(1,S.generic.round+d);break;
   case "g-phase":S.generic.phaseIdx=(S.generic.phaseIdx+1)%S.generic.phases.length;
@@ -1111,6 +1559,12 @@ document.addEventListener("change",function(e){
  }
  if(t.id==="g-notes"){S.generic.notes=t.value;save();return;}
  if(t.id==="w-title"||t.id==="w-event-text"){readWizForm();save();return;}
+});
+document.addEventListener("keydown",function(e){
+ if(e.key==="Enter"&&e.target&&e.target.id==="vil-new-milestone"){
+  e.preventDefault();
+  var b=document.querySelector('[data-act="vil-add-exp"]');if(b)b.click();
+ }
 });
 render();
 </script>
